@@ -279,10 +279,6 @@
   meaning: 'μ₀ ≈ 1.257 × 10⁻⁶ H/m: how strongly currents make magnetic field.'
   section: Electricity & magnetism
   units: H/m
-- term: ħ
-  meaning: Planck's constant over 2π, 1.05 × 10⁻³⁴ J·s.
-  section: Electricity & magnetism
-  units: J·s
 - term: 'Kirchhoff''s laws'
   meaning: 'current law: the current into a junction equals the current out (charge is conserved). Voltage law: the voltage rises and drops around a closed loop add to zero (energy is conserved), when fields change slowly.'
   section: Electricity & magnetism
@@ -292,3 +288,7 @@
 - term: 'Maxwell''s equations'
   meaning: four laws covering all of electricity and magnetism, including that a changing electric field makes a magnetic field.
   section: Electricity & magnetism
+- term: ħ
+  meaning: Planck's constant over 2π, 1.05 × 10⁻³⁴ J·s.
+  section: Where classical physics stops
+  units: J·s
