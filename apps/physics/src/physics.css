@@ -1,0 +1,17 @@
+/* Physics-only phone layout (PHYS-37 header title, PHYS-36 tap targets). Loaded only by apps/physics. */
+@media (max-width: 700px) {
+  .topbar.topbar { height: auto; }
+  .topbar .in { flex-wrap: wrap; row-gap: .3rem; }
+  .topbar .ttl { order: 10; flex: 1 0 100% !important; overflow: visible; text-overflow: clip; font-size: 1rem; }
+  .topbar .in > .tbtn, .topbar .in > a.tbtn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+}
+@media (max-width: 480px) {
+  #app .tbtn, #app .chip, #app .st-seg button, #app summary, #app .cm-panel .path a, #app .crumbs a { min-height: 44px !important; box-sizing: border-box; }
+  #app .tbtn, #app .chip, #app .st-seg button { display: inline-flex; align-items: center; justify-content: center; }
+  #app summary { display: flex; align-items: center; }
+  #app .cm-panel .path a, #app .crumbs a { display: inline-flex; align-items: center; }
+  #app .st-copy { width: 44px !important; height: 44px !important; }
+  #app .cm-zoom .tbtn { min-width: 44px; }
+  #app .lg-chip { min-height: 44px !important; display: inline-flex; align-items: center; }
+  #app .cm-panel .path a { min-width: 44px; justify-content: center; }
+}

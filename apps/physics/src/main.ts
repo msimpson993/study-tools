@@ -1,3 +1,4 @@
+import './physics.css';
 import content from 'virtual:study-content';
 import { mountApp } from '@study/core';
 import { popFigures } from './figs/pop';
