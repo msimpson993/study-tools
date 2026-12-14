@@ -33,7 +33,7 @@ for (const app of MAP_APPS) {
         const node = m.nodes.find((n: { id: string }) => n.id !== 'root') ?? m.nodes[0];
         const fig = c.figures[0];
         const dive = c.dives[0];
-        return { nodeId: node.id, nodeLabel: node.label, figId: fig.id, figTitle: fig.title, diveId: dive.id, diveTitle: dive.title, pageTitle: c.subject.title };
+        return { nodeId: node.id, nodeLabel: node.label, figId: fig.id, figTitle: fig.title, diveId: dive?.id as string | undefined, diveTitle: dive?.title as string | undefined, pageTitle: c.subject.title };
       });
 
       // --- node panel ---
@@ -51,7 +51,8 @@ for (const app of MAP_APPS) {
       await expect(page.getByTestId('map-panel')).toContainText(loc.nodeLabel.slice(0, 12));
       await expect(page.getByTestId('map-panel').getByTestId('copy-ref')).toBeVisible();
 
-      // --- deep dive ---
+      // --- deep dive (map-only apps such as physics have none yet) ---
+      if (loc.diveId) {
       await page.goto(`/${app}/index.html#/dive/${loc.diveId}`);
       await page.waitForFunction(() => !!(window as any).__study);
       const diveEl = page.getByTestId('dive');
@@ -59,7 +60,8 @@ for (const app of MAP_APPS) {
       const dive = await clickCopy(page, diveEl);
       expect(dive.text).toContain('Viewing: deep dive');
       expect(dive.text).toMatch(new RegExp(`Link: .*#/dive/${loc.diveId}`));
-      expect(dive.text).toContain(loc.diveTitle);
+      expect(dive.text).toContain(loc.diveTitle!);
+      }
 
       // --- live figure (nudge a slider when there is one, so values appear) ---
       await page.goto(`/${app}/index.html#/figure/${loc.figId}`);

@@ -42,7 +42,8 @@ async function expectUpToArrow(page: Page, m: M, e: E, what: string) {
 }
 /** computed paint of a box's outline shape */
 const paint = (page: Page, id: string) => page.locator(`[data-testid=map-node][data-node="${id}"] .shape`).evaluate((el) => { const c = getComputedStyle(el); return `${c.fill}|${c.stroke}|${c.strokeWidth}`; });
-const deepest = (m: M) => [...m.edges].sort((a, b) => pathToRoot(b.from, m.edges).length - pathToRoot(a.from, m.edges).length)[0];
+// the deepest line that still leaves some box outside its chain and target (on a single straight chain, e.g. physics, that is the second-last line)
+const deepest = (m: M) => { const s = [...m.edges].sort((a, b) => pathToRoot(b.from, m.edges).length - pathToRoot(a.from, m.edges).length); return s.find((e) => m.nodes.some((n) => n.id !== e.to && !pathToRoot(e.from, m.edges).includes(n.id))) ?? s[0]; };
 const tapEdge = (page: Page, e: E) => page.locator(`[data-testid=map-edge][data-edge="${edgeKey(e.from, e.to)}"]`).first().dispatchEvent('click');
 
 for (const app of MAP_APPS) {

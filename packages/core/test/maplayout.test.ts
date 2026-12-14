@@ -98,7 +98,9 @@ const BEFORE: Record<string, [number, number][]> = {
   'linear-systems/big': [[1, 0], [1, 0], [1, 0], [1, 0], [1, 0]], 'linear-systems/full': [[7, 0], [7, 0], [3, 0], [3, 0], [2, 0]], // Nov 18 tutor review: Controllability box under 'Do inside and outside match?' (Kalman box folded into it) adds one crossing on phones
 
   // sim-project is a new 22-box question chain (Nov 2026); ceilings are what the current layout draws (no crossings at these widths).
-  'sim-project/chain': [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]],};
+  'sim-project/chain': [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]],
+  // physics is a new 15-node straight question chain (Dec 2026, map-only); a single chain has no crossings.
+  'physics/chain': [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]],};
 const WIDTHS5 = [362, 560, 775, 980, 1400];
 const shipped = () => listApps().flatMap((app) => loadApp(path.join(repoRoot, 'apps', app)).content.maps.map((m) => ({ id: `${app}/${m.id}`, m })));
 describe('layout: fewer crossings, every line in its own lane', () => {

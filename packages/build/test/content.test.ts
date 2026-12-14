@@ -226,3 +226,35 @@ describe('running example (visual-first / central-example schema)', () => {
     }
   });
 });
+
+
+describe('physics (map-only first build)', () => {
+  const load = () => loadApp(path.join(repoRoot, 'apps', 'physics')).content;
+  it('keeps 1 map / 15 nodes / 14 edges / 0 dives, 4 Example nodes and no side paths', () => {
+    const c = load(), m = c.maps[0];
+    expect([c.maps.length, m.nodes.length, m.edges.length, c.dives.length]).toEqual([1, 15, 14, 0]);
+    expect(m.edges.every((e) => !e.dashed && !e.side)).toBe(true);
+    expect(c.subject.runningExample?.refs?.map((r) => r.id)).toEqual(['ball', 'osc', 'gas', 'cap']);
+    // the tutor's order: GRAV after ROT and before OSC
+    const chain = ['root']; for (let i = 0; i < 14; i++) chain.push(m.edges.find((e) => e.from === chain[chain.length - 1])!.to);
+    expect(chain).toEqual(['root', 'KIN', 'NEWTON', 'ENERGY', 'MOM', 'ROT', 'GRAV', 'OSC', 'WAVE', 'THERM', 'ESTAT', 'CIRC', 'MAG', 'MAXW', 'LIMITS']);
+  });
+  it('boxes follow the pop-up template and lines carry their question and the three-part why', () => {
+    const m = load().maps[0];
+    for (const n of m.nodes) {
+      expect(n.short, n.id).toBeTruthy();
+      if (n.id === 'root') continue;
+      expect(n.pop?.rough, n.id).toBeTruthy(); expect(n.pop?.ask, n.id).toBeTruthy();
+      expect(n.pop?.next ?? m.edges.find((e) => e.from === n.id)?.question, n.id).toBeTruthy();
+      const figs = n.pop?.figures ?? [];
+      if (figs.length) expect(n.pop?.figCaption, n.id).toBeTruthy();
+      if (figs.length > 1) figs.forEach((f, i) => expect(f.caption ?? '', n.id).toMatch(new RegExp('^\\(' + String.fromCharCode(97 + i) + '\\)')));
+    }
+    for (const e of m.edges) { const id = e.from + '->' + e.to; expect(e.question, id).toMatch(/\?/); for (const p of ['Still open:', 'Why it matters:', 'What we want:']) expect(e.why ?? '', id).toContain(p); }
+  });
+  it('box and line pop-ups keep to the soft word cap', () => {
+    const c = load(), counts: Record<string, number> = {};
+    for (const m of c.maps) { for (const n of m.nodes) counts[m.id + '/' + n.id] = boxBodyWords(n); for (const e of m.edges) counts[m.id + '/line ' + e.from + '->' + e.to] = lineBodyWords(e); }
+    expect(capReport('physics', counts)).toEqual([]);
+  });
+});

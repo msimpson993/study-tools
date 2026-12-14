@@ -33,10 +33,11 @@ async function nudge(page: Page, f: Fig) {
 for (const app of MAP_APPS) {
   test.describe(`${app}: every new figure renders and responds`, () => {
     test('each figure draws ink, reacts to a control, its presets apply, and it animates (play/pause)', async ({ page }) => {
+      test.skip(app === 'physics', 'map-only first build: the example drawings are static (no controls or presets)');
       test.setTimeout(240_000);
       const errs = trackErrors(page);
       const figs = (await figuresOf(page, app)).filter((f) => f.id !== 'expm');
-      expect(figs.length).toBeGreaterThanOrEqual(app === 'linear-systems' ? 18 : app === 'control-systems' ? 50 : app === 'sim-project' ? 9 : 0);
+      expect(figs.length).toBeGreaterThanOrEqual(app === 'linear-systems' ? 18 : app === 'control-systems' ? 50 : (app as string) === 'sim-project' ? 9 : 0);
       for (const f of figs) {
         await page.goto(`/${app}/index.html#/figure/${f.id}`);
         await page.reload();
@@ -72,7 +73,7 @@ for (const app of MAP_APPS) {
     test('with prefers-reduced-motion there is no autoplay and a Step button advances the figure', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       const figs = (await figuresOf(page, app)).filter((f) => f.animate);
-      expect(figs.length).toBeGreaterThanOrEqual(app === 'linear-systems' ? 4 : app === 'control-systems' ? 1 : app === 'sim-project' ? 4 : 0);
+      expect(figs.length).toBeGreaterThanOrEqual(app === 'linear-systems' ? 4 : app === 'control-systems' ? 1 : (app as string) === 'sim-project' ? 4 : 0);
       for (const f of figs.slice(0, 5)) {
         await page.goto(`/${app}/index.html#/figure/${f.id}`); await page.reload();
         const btn = page.getByTestId('play');
