@@ -129,7 +129,7 @@ export const popFigures: QuizFigureRegistry = {
   'pop-osc': mini((g, w, h, p) => {
     clear(g, w, h);
     if (panel(p) === 'a') {
-      const rows = [-1, 0, 1, 0, -1], rh = (h - 10) / 5, wall = 16, centre = w * 0.55, A = w * 0.2;
+      const rows = [1, 0, -1, 0, 1], rh = (h - 10) / 5, wall = 16, centre = w * 0.55, A = w * 0.2;
       rows.forEach((s, i) => {
         const y = 8 + rh * (i + 0.5), bx = centre + s * A;
         line(g, [[wall, y - rh * 0.4], [wall, y + rh * 0.4]], col.strong(), 3);
