@@ -154,14 +154,14 @@ maps:
       - id: pop-rot
         params:
           panel: a
-        alt: 'Strobe of the ball thrown with spin, treated as a uniform solid ball: its centre follows exactly the arc of the earlier strobe, and a painted dot shows the turning.'
+        alt: 'Strobe of the ball thrown with spin, treated as a uniform solid ball: its centre follows exactly the arc of the earlier strobe, and a painted dot shows the turning (its position is schematic).'
         caption: (a)
       - id: pop-rot
         params:
           panel: b
         alt: 'Two energy bars: 30 J in the centre''s motion, 0.65 J in the spin.'
         caption: (b)
-      figCaption: <b>(a)</b> A spinning ball's centre follows the same arc as a non-spinning one (no air). The painted dot shows the extra turning. <b>(b)</b> At 20 turns per second the spin holds 0.65 J, against 30 J in the centre's motion. Together they show that motion is the centre's motion plus a spin about the centre, tracked separately.
+      figCaption: "<b>(a)</b> A spinning ball's centre follows the same arc as a non-spinning one (no air). The painted dot shows the extra turning. Its position is schematic: at 20 turns/s the ball turns exactly 5 times between dots 0.25 s apart, so a true strobe would show the dot in the same place each time. <b>(b)</b> At 20 turns per second the spin holds 0.65 J, against 30 J in the centre's motion. Together they show that motion is the centre's motion plus a spin about the centre, tracked separately."
       example: 'Treat the ball as a uniform solid ball of radius 3.7 cm: I = (2/5)mR² = 8.2 × 10⁻⁵ kg·m². At 20 turns per second (ω = 126 rad/s): L = 0.0103 kg·m²/s and spin energy 0.65 J, about 2% of the 30 J of motion. Its arc is unchanged.'
       ask: q-rot
     addsToExample: 'Lets the ball spin: the centre keeps its 10.2 m arc while a separate turning motion carries 0.65 J and an angular momentum of 0.0103 kg·m²/s.'
@@ -283,7 +283,7 @@ maps:
         alt: 'The piston cartoon: molecules as dots with short random velocity arrows, hitting the piston and walls.'
         caption: (b)
       figCaption: '<b>(a)</b> Squeezing the gas from 1.0 L to 0.50 L at constant temperature: the shaded area is the work done on it, 70 J. <b>(b)</b> Molecules at 300 K move at about 520 m/s in random directions. Pressure is the average of their hits. Together they show that a few bulk numbers stand in for 10²² particles, and that squeezing costs work that leaves as heat.'
-      example: '1.0 L of air at 300 K and atmospheric pressure (101 kPa): 0.0406 mol, 2.4 × 10²² molecules, typical speed about 520 m/s. Squeeze it to 0.50 L at constant temperature: pressure doubles to 203 kPa, 70 J of work goes in, and since U is unchanged, 70 J leaves as heat.'
+      example: '1.0 L of air at 300 K and atmospheric pressure (101 kPa): 0.0406 mol, 2.45 × 10²² molecules, typical speed about 520 m/s. Squeeze it to 0.50 L at constant temperature: pressure doubles to 203 kPa, 70 J of work goes in, and since U is unchanged, 70 J leaves as heat.'
       ask: q-therm
     addsToExample: 'Gives the map its first system too big to follow piece by piece: a litre of air described by P, V and T, with 70 J of work and heat accounted for.'
     accountsFor: Why a gas pushes steadily on a wall, why squeezing it warms it unless heat escapes, and why heat flows only one way.
@@ -297,10 +297,10 @@ maps:
     - cap
     exampleWhy: 'Opposite charges held apart, with a uniform field between them: the simplest place to see field, voltage and energy together.'
     short: '<b>Electric charge.</b> Matter carries a property called charge. Charges push or pull on each other across empty space. Gravity only pulls. Charge can push too.</p><p><b>The real terms</b></p><ul><li><b>Charge</b> q: comes in two kinds, positive and negative. Unit: coulomb (C). Total charge is conserved.</li><li><b>Coulomb''s law:</b> like charges repel, opposite charges attract, and the force falls as 1 over distance squared, the same shape as gravity.</li><li><b>Why we rarely notice:</b> between two protons it is about 10³⁶ times stronger than gravity, but matter is nearly neutral, so positive and negative cancel. Contact forces, like a glove stopping the ball or molecules bouncing, are this force between atoms.</li><li><b>Electric field</b> E: the force per unit charge a small test charge would feel at that spot, so F = qE. It is a map of arrows around the charges, there whether or not a test charge is present. Fields from several charges add as vectors.</li><li><b>Electric potential:</b> the energy per unit charge at a spot. <b>Voltage</b> is the difference in potential between two spots. Positive charges are pushed from high to low.</li><li><b>Conductor:</b> a material in which charges move freely, like a metal.</li><li><b>Capacitor:</b> two conductors holding equal and opposite charges. Charge and voltage are proportional: Q = CV, with C the capacitance (farad, F). Between two close parallel plates the field is nearly uniform: E = V/d.</li><li><b>Stored energy:</b> a charged capacitor holds ½CV², in the field between its plates.</li></ul><p><b>Compared with gravity.</b> Same inverse-square form, but two signs of charge and a far bigger constant. Our tools carry over: forces, energy, and a field for the pull at each point.</p><p><b>Watch out:</b> neutral does not mean no charge. It means equal amounts of each.</p><p><b>What it''s for:</b> finding how charges push each other, how much energy a charge arrangement holds, and how charges respond to a push.</p><p><b>Where this leaves us:</b> The capacitor''s charges stay put because nothing lets them move. Charges in a conductor can move. What happens when they do?'
-    eq: F = k q₁ q₂ / r²,  E = F / q
+    eq: F = k_e q₁ q₂ / r²,  E = F / q
     pop:
       rough: force = a constant × both charges ÷ distance squared; the field is the force per unit charge
-      eqKey: 'F: force between the charges (N), repulsive if q₁q₂ is positive. k = 8.99 × 10⁹ N·m²/C². q₁, q₂: charges (C), with sign. r: distance between them (m). E: field (N/C, the same as V/m). q: a small test charge.'
+      eqKey: 'F: force between the charges (N), repulsive if q₁q₂ is positive. k_e = 8.99 × 10⁹ N·m²/C²: Coulomb''s constant. q₁, q₂: charges (C), with sign. r: distance between them (m). E: field (N/C, the same as V/m). q: a small test charge.'
       figures:
       - id: pop-estat
         params:
@@ -391,7 +391,7 @@ maps:
     eq: c = 1 / √(μ₀ ε₀)
     pop:
       rough: the wave speed is fixed by how readily space supports magnetic fields and electric fields
-      eqKey: 'c: speed of the wave in vacuum, 2.998 × 10⁸ m/s. μ₀ ≈ 1.257 × 10⁻⁶ H/m: how strongly currents make magnetic field. ε₀ = 8.854 × 10⁻¹² F/m: how strongly charges make electric field.'
+      eqKey: 'c: speed of the wave in vacuum, 2.998 × 10⁸ m/s. μ₀ ≈ 1.257 × 10⁻⁶ H/m: how strongly currents make magnetic field. ε₀ = 8.854 × 10⁻¹² F/m: the constant that sets how strong the electric field of a given charge is (larger ε₀, weaker field).'
       figures:
       - id: pop-maxw
         params:

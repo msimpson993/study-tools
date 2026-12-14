@@ -165,7 +165,7 @@
   section: Oscillations, waves & heat
   units: Pa
 - term: n (amount)
-  meaning: The number of particles in moles (1 mol = 6.02 × 10²³ particles).
+  meaning: how much gas there is, counted in moles (1 mol = 6.02 × 10²³ particles).
   section: Oscillations, waves & heat
   units: mol
 - term: R (gas constant)
@@ -194,6 +194,10 @@
 - term: Coulomb's law
   meaning: like charges repel, opposite charges attract, and the force falls as 1 over distance squared, the same shape as gravity.
   section: Electricity & magnetism
+- term: k_e (Coulomb's constant)
+  meaning: 'k_e = 8.99 × 10⁹ N·m²/C²: sets the size of the force between two charges in Coulomb''s law. Not the same as the spring stiffness k.'
+  section: Electricity & magnetism
+  units: N·m²/C²
 - term: E (electric field)
   meaning: the force per unit charge a small test charge would feel at that spot, so F = qE. It is a map of arrows around the charges, there whether or not a test charge is present. Fields from several charges add as vectors.
   section: Electricity & magnetism
@@ -243,7 +247,7 @@
   section: Electricity & magnetism
   units: m/s
 - term: ε₀
-  meaning: 'ε₀ = 8.854 × 10⁻¹² F/m: how strongly charges make electric field.'
+  meaning: 'ε₀ = 8.854 × 10⁻¹² F/m: the constant that sets how strong the electric field of a given charge is. It sits in the denominator, so a larger ε₀ would mean a weaker field.'
   section: Electricity & magnetism
   units: F/m
 - term: μ₀
