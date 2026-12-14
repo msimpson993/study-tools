@@ -114,7 +114,7 @@ export const popFigures: QuizFigureRegistry = {
     }
     const ey = h * 0.58, ex = w * 0.14, R = h * 0.2; disc(g, ex, ey, R, col.grid(), col.strong());
     disc(g, ex, ey - R - 5, 4, col.bad()); arrowPx(g, ex, ey - R - 2, ex, ey - R + 18, col.b(), 2);
-    tag(g, `apple: g = ${fmt(9.81, 2)} m/s²`, 6, ey - R - 22, col.b(), 'left', 10);
+    tag(g, `falling object: g = ${fmt(9.81, 2)} m/s²`, 6, ey - R - 22, col.b(), 'left', 10);
     const mx = w * 0.78; disc(g, mx, ey, 9, col.muted()); tag(g, 'Moon', mx, ey + 18, col.muted(), 'center', 10);
     arrowPx(g, mx - 10, ey, mx - 34, ey, col.b(), 2); tag(g, `${fmt(GR.gMoon, 4)} m/s²`, mx - 12, ey - 14, col.b(), 'right', 10);
     arrowPx(g, mx, ey - 10, mx, ey - 44, col.c(), 2); tag(g, 'sideways', mx + 6, ey - 40, col.c(), 'left', 10);

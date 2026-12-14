@@ -66,7 +66,7 @@ runningExample:
     figure: ex-osc
     panels:
     - scene
-    caption: A 0.50 kg block on a 20 N/m spring, pulled out 0.10 m. The pendulum in the corner is its cousin.
+    caption: 'A 0.50 kg block on a 20 N/m spring, pulled out 0.10 m. The pendulum in the corner is its cousin. Orange arrow on the pendulum: the pull back toward the bottom. Dashed green arrow in the "released" row: the direction the block starts moving, back toward the wall.'
     about: |
       - **What it is:** a block on a frictionless table, joined to a wall by a spring. Pull it aside and let go.
       - **Why this example now:** the ball's path never repeats: it goes up and lands. And gravity pulls it the same way wherever it is. To explain repetition we need a force that depends on where the object is. A spring pulls back harder the farther it is stretched. The frictionless table keeps gravity out of the picture.
@@ -119,7 +119,7 @@ runningExample:
     caption: Two plates 10 cm square, 1.0 mm apart, charged to 100 V. Field arrows run from the + plate to the − plate.
     about: |
       - **What it is:** two flat metal plates with air between them, holding equal and opposite charges. Edge effects are ignored.
-      - **Why this example now:** the earlier forces were contact pushes, a spring's pull and gravity. Here the charges are held apart by nothing but their own attraction, with a field between them and energy stored in that field. The plates also make the field simple: uniform.
+      - **Why this example now:** the earlier forces were contact pushes, a spring's pull and gravity. Here opposite charges sit on two plates that insulating supports hold apart, with a field between them and energy stored in that field. The charges attract each other, so without the supports the plates would pull together. The plates also make the field simple: uniform.
       - **What we ask of it:** how strong is the field, how much charge does it hold, and how much energy?
     numbers: |
       - **Plates:** 10 cm × 10 cm (0.010 m²), 1.0 mm apart, at 100 V.
