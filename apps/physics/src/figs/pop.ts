@@ -63,13 +63,15 @@ export const popFigures: QuizFigureRegistry = {
   'pop-energy': mini((g, w, h) => {
     clear(g, w, h);
     const m = BALL.m, pts = [{ name: 'launch', hgt: 0 }, { name: 'halfway up', hgt: B.peak / 2 }, { name: 'top', hgt: B.peak }];
-    const gw = (w - 30) / 3;
+    const gw = (w - 30) / 3, narrowE = w < 330;
     pts.forEach((q, i) => {
       const U = m * 9.81 * q.hgt, Kk = B.K0 - U, x0 = 18 + i * gw;
       bars(g, x0, h - 34, 26, gw - 22, [
-        { v: Kk, label: 'K', color: col.a(), value: `${fmt(Kk, 1)} J` }, { v: U, label: 'U', color: col.b(), value: `${fmt(U, 1)} J` }, { v: B.K0, label: 'total', color: col.c(), value: `${fmt(B.K0, 0)} J` },
-      ], B.K0 * 1.05, 5);
-      tag(g, `${q.name} (h = ${fmt(q.hgt, 1)} m)`, x0 + (gw - 22) / 2, h - 10, col.text(), 'center', 10);
+        { v: Kk, label: 'K', color: col.a(), value: `${fmt(Kk, 1)} J` }, { v: U, label: 'U', color: col.b(), dy: narrowE && Math.abs(Kk - U) < 0.05 ? 9 : 0, value: `${fmt(U, 1)} J` }, { v: B.K0, label: 'total', color: col.c(), value: `${fmt(B.K0, 0)} J` },
+      ], B.K0 * 1.05, 5, narrowE ? 8 : 10);
+      // at 320 px shorter group labels and smaller value text keep neighbours apart (PHYS-40)
+      const short = ['launch', 'half', 'top'][i];
+      tag(g, narrowE ? `${short} (h = ${fmt(q.hgt, 1)} m)` : `${q.name} (h = ${fmt(q.hgt, 1)} m)`, x0 + (gw - 22) / 2, h - 10, col.text(), 'center', narrowE ? 8.5 : 10);
     });
   }, 1.9, 440),
 
@@ -98,7 +100,8 @@ export const popFigures: QuizFigureRegistry = {
     clear(g, w, h);
     if (panel(p) === 'a') {
       // Newton's cannon: launches from a mountaintop (height exaggerated) at fractions of the circular speed, inverse-square gravity
-      const R = Math.min(w * 0.62, h) * 0.26, cx = w * 0.31, cy = h * 0.56, h0 = 1.3;
+      // colour key sits below the drawing, clear of the orbit curves (PHYS-38)
+      const keyH = 4 * 14 + 6, R = Math.min(w * 0.8, h - keyH) * 0.26, cx = w * 0.5, cy = 14 + (h - keyH - 14) * 0.5, h0 = 1.3;
       g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = col.grid(); g.fill(); g.strokeStyle = col.strong(); g.stroke();
       line(g, [[cx - 8, cy - R + 2], [cx, cy - R * h0], [cx + 8, cy - R + 2]], col.muted(), 2);
       const speeds = [0.6, 0.85, 0.975, 1].map((s) => s / Math.sqrt(h0)), cols = [col.a(), col.e(), col.d(), col.c()];
@@ -108,7 +111,8 @@ export const popFigures: QuizFigureRegistry = {
         line(g, pts, cols[i], 2);
       });
       const key: [string, string][] = [['short throw: lands', cols[0]], ['longer throw: lands farther', cols[1]], ['faster: misses, loops round', cols[2]], ['circle: all the way round', cols[3]]];
-      key.forEach(([t, c], k) => { const y = cy - 22 + k * 14; line(g, [[cx + R * 1.08 + 4, y], [cx + R * 1.08 + 16, y]], c, 2.4); tag(g, t, cx + R * 1.08 + 20, y, c, 'left', 9); });
+      g.font = '9px system-ui, sans-serif'; const kw = Math.max(...key.map(([t]) => g.measureText(t).width)) + 20, kx = (w - kw) / 2;
+      key.forEach(([t, c], k) => { const y = h - keyH + 8 + k * 14; line(g, [[kx, y], [kx + 12, y]], c, 2.4); tag(g, t, kx + 16, y, c, 'left', 9); });
       tag(g, 'Earth (mountain exaggerated)', 6, 12, col.muted(), 'left', 10);
       return;
     }
@@ -236,8 +240,10 @@ export const popFigures: QuizFigureRegistry = {
     disc(g, F.X(tus), F.Y(CP.Vtau), 4, col.c()); curve(g, F, [tus, tus], [0, CP.Vtau], col.c(), 1, [3, 3]);
     note(g, `τ = ${fmt(tus, 2)} µs: ${fmt(CP.Vtau, 0)} V`, F.X(tus) + 8, F.Y(CP.Vtau) - 10, col.c(), 'left', 10);
     note(g, `starts at ${CAP.V} V and ${fmt(CP.I0 * 1000, 0)} mA`, F.X(1.6 * tus), F.Y(96), col.text(), 'left', 10);
-    line(g, [[F.X(2.6 * tus), F.Y(70)], [F.X(2.6 * tus) + 18, F.Y(70)]], col.a(), 2.4); tag(g, 'voltage (left axis)', F.X(2.6 * tus) + 22, F.Y(70), col.a(), 'left', 9);
-    g.save(); g.setLineDash([5, 4]); line(g, [[F.X(2.6 * tus), F.Y(60)], [F.X(2.6 * tus) + 18, F.Y(60)]], col.b(), 1.6); g.restore(); tag(g, 'current (right axis)', F.X(2.6 * tus) + 22, F.Y(60), col.b(), 'left', 9);
+    // at 320 px the full legend runs over the right-axis ticks, so use short words there (PHYS-39)
+    const narrow = w < 330, lx = F.X((narrow ? 2.9 : 2.6) * tus);
+    line(g, [[lx, F.Y(70)], [lx + 18, F.Y(70)]], col.a(), 2.4); tag(g, narrow ? 'voltage' : 'voltage (left axis)', lx + 22, F.Y(70), col.a(), 'left', 9);
+    g.save(); g.setLineDash([5, 4]); line(g, [[lx, F.Y(60)], [lx + 18, F.Y(60)]], col.b(), 1.6); g.restore(); tag(g, narrow ? 'current' : 'current (right axis)', lx + 22, F.Y(60), col.b(), 'left', 9);
   }, 1.6),
 
   'pop-mag': mini((g, w, h, p) => {

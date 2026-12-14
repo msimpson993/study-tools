@@ -32,13 +32,13 @@ export function springPx(g: G, x1: number, x2: number, y: number, amp: number, c
   line(g, pts, color, 1.6);
 }
 /** labelled vertical bars on a shared baseline: value / max of the available height */
-export function bars(g: G, x0: number, base: number, top: number, w: number, items: { v: number; label: string; color: string; value?: string }[], max: number, gap = 8) {
+export function bars(g: G, x0: number, base: number, top: number, w: number, items: { v: number; label: string; color: string; value?: string; dy?: number }[], max: number, gap = 8, valueSize = 10) {
   const bw = (w - gap * (items.length - 1)) / items.length;
   items.forEach((it, i) => {
     const x = x0 + i * (bw + gap), hh = Math.max(0, ((base - top) * it.v) / max);
     g.fillStyle = it.color; g.globalAlpha = 0.85; g.fillRect(x, base - hh, bw, hh); g.globalAlpha = 1;
     tag(g, it.label, x + bw / 2, base + 10, col.muted(), 'center', 10);
-    if (it.value) tag(g, it.value, x + bw / 2, base - hh - 8, col.text(), 'center', 10);
+    if (it.value) tag(g, it.value, x + bw / 2, base - hh - 8 - (it.dy ?? 0), col.text(), 'center', valueSize);
   });
   line(g, [[x0 - 2, base], [x0 + w + 2, base]], col.strong(), 1);
 }
