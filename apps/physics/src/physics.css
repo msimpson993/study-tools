@@ -1,9 +1,17 @@
 /* Physics-only phone layout (PHYS-37 header title, PHYS-36 tap targets). Loaded only by apps/physics. */
 @media (max-width: 700px) {
+  .topbar .in > .tbtn, .topbar .in > a.tbtn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+}
+/* 390 px: the title is a few px short, so trim the gaps and side padding */
+@media (max-width: 480px) {
+  .topbar .in { gap: .3rem !important; padding-left: .4rem !important; padding-right: .4rem !important; }
+}
+/* 320 px: the full title cannot fit beside the buttons on one line, so let it wrap onto two lines inside the bar */
+@media (max-width: 359px) {
   .topbar.topbar { height: auto; }
-  .topbar .in { flex-wrap: wrap; row-gap: .3rem; }
-  .topbar .ttl { order: 10; flex: 1 0 100% !important; overflow: visible; text-overflow: clip; font-size: 1rem; }
-  .topbar .in > .tbtn, .topbar .in > a.tbtn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .topbar .ttl { white-space: normal !important; overflow: visible !important; text-overflow: clip; line-height: 1.15; }
+  .topbar .in { padding-left: .35rem; padding-right: .35rem; gap: .3rem; }
+  .topbar .in > .tbtn, .topbar .in > a.tbtn { padding-left: .4rem; padding-right: .4rem; }
 }
 @media (max-width: 480px) {
   #app .tbtn, #app .chip, #app .st-seg button, #app summary, #app .cm-panel .path a, #app .crumbs a { min-height: 44px !important; box-sizing: border-box; }
@@ -12,6 +20,5 @@
   #app .cm-panel .path a, #app .crumbs a { display: inline-flex; align-items: center; }
   #app .st-copy { width: 44px !important; height: 44px !important; }
   #app .cm-zoom .tbtn { min-width: 44px; }
-  #app .lg-chip { min-height: 44px !important; display: inline-flex; align-items: center; }
   #app .cm-panel .path a { min-width: 44px; justify-content: center; }
 }
