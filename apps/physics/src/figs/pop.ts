@@ -40,6 +40,7 @@ export const popFigures: QuizFigureRegistry = {
     }
     const half = h / 2, xr: V2 = [0, 3];
     g.save(); const F1 = rangeFrame(w, half, xr, [0, 16], 44, 10, 8, 18); graphAxes(g, F1, xr, [0, 16], '', 'vₓ (m/s)');
+    tag(g, '1.5', F1.X(1.5), F1.box.b + 9, col.muted(), 'center', 10);
     curve(g, F1, [0, B.tFlight], [B.vx, B.vx], col.c(), 2.2); note(g, `${fmt(B.vx, 1)} m/s, steady`, F1.X(1.5), F1.Y(B.vx) - 10, col.c(), 'center', 10); g.restore();
     g.save(); g.translate(0, half); const F2 = rangeFrame(w, half, xr, [-16, 16], 44, 10, 6, 28); graphAxes(g, F2, xr, [-16, 16], 'time (s)', 'v_y (m/s)');
     curve(g, F2, [0, B.tFlight], [B.vy, -B.vy], col.b(), 2.2); curve(g, F2, [0, 3], [0, 0], col.muted(), 1, [3, 3]);
