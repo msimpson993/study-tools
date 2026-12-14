@@ -24,10 +24,12 @@ sections:
 - id: review
   title: Review
   kind: review
+  intro: One item for now, the map in one pass, with a 14-question self-test. Mini exams arrive later, with the deep dives.
 - id: glossary
   title: Variables & terms
   kind: glossary
 runningExample:
+  comesBackSeenOnly: true
   title: A thrown ball, a mass on a spring, a gas in a piston and a charged capacitor
   summary: 'Four drawn systems run through the map: a thrown ball carries it from the start, and a mass on a spring, a gas in a piston and a charged capacitor (later an LC circuit) join where the map needs them. Each is its own dashed Example node beside the box where it first appears.'
   refs:
@@ -100,7 +102,7 @@ runningExample:
     numbers: |
       - **State:** 1.00 L at 300 K and 101.3 kPa (one atmosphere): 0.0406 mol, or 2.45 × 10²² molecules.
       - **Typical molecular speed:** about 517 m/s, with average kinetic energy 6.2 × 10⁻²¹ J per molecule.
-      - **Squeeze to 0.50 L at constant temperature:** pressure doubles to 202.7 kPa; 70.2 J of work goes in and, since the internal energy does not change, 70.2 J leaves as heat.
+      - **Squeeze to 0.50 L at constant temperature:** pressure doubles to 202.7 kPa; 70.2 J of work goes in (W = −70.2 J in the first law, ΔU = Q − W). Since the internal energy does not change, 70.2 J leaves as heat.
     comesBack:
       chain:
       - LIMITS
@@ -121,7 +123,7 @@ runningExample:
       - **What we ask of it:** how strong is the field, how much charge does it hold, and how much energy?
     numbers: |
       - **Plates:** 10 cm × 10 cm (0.010 m²), 1.0 mm apart, at 100 V.
-      - **Capacitance:** C = ε₀A/d = 88.5 pF.
+      - **Capacitance:** C = 88.5 pF, set by the plate area and the gap.
       - **Charge:** Q = CV = 8.85 nC on each plate (+ on one, − on the other).
       - **Field:** E = V/d = 100,000 V/m between the plates.
       - **Stored energy:** ½CV² = 0.44 µJ.
@@ -130,10 +132,12 @@ runningExample:
       - CIRC
       - MAG
       - MAXW
+      - LIMITS
     comesBackWhy:
       CIRC: What if its charge could move?
       MAG: What else can act on it?
       MAXW: What does its changing field do?
+      LIMITS: Is the classical picture of it good enough?
 glossaryTopics:
   root: Motion & forces
   KIN: Motion & forces
@@ -160,5 +164,5 @@ expect:
   review: 1
   quiz: 14
   examples: 0
-  glossary: 69
+  glossary: 80
   figures: 4

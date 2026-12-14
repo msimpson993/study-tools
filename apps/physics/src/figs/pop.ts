@@ -43,7 +43,7 @@ export const popFigures: QuizFigureRegistry = {
     curve(g, F1, [0, B.tFlight], [B.vx, B.vx], col.c(), 2.2); note(g, `${fmt(B.vx, 1)} m/s, steady`, F1.X(1.5), F1.Y(B.vx) - 10, col.c(), 'center', 10); g.restore();
     g.save(); g.translate(0, half); const F2 = rangeFrame(w, half, xr, [-16, 16], 44, 10, 6, 28); graphAxes(g, F2, xr, [-16, 16], 'time (s)', 'v_y (m/s)');
     curve(g, F2, [0, B.tFlight], [B.vy, -B.vy], col.b(), 2.2); curve(g, F2, [0, 3], [0, 0], col.muted(), 1, [3, 3]);
-    disc(g, F2.X(B.tTop), F2.Y(0), 3.5, col.b()); note(g, `zero at the top, ${fmt(B.tTop, 2)} s`, F2.X(B.tTop) + 8, F2.Y(0) - 10, col.b(), 'left', 10); g.restore();
+    disc(g, F2.X(B.tTop), F2.Y(0), 3.5, col.b()); note(g, `zero at the top, ${fmt(B.tTop, 2)} s`, F2.X(B.tTop) + 8, F2.Y(0) - 22, col.b(), 'left', 10); g.restore();
   }, 1.5),
 
   'pop-newton': mini((g, w, h, p) => {
@@ -97,7 +97,7 @@ export const popFigures: QuizFigureRegistry = {
     clear(g, w, h);
     if (panel(p) === 'a') {
       // Newton's cannon: launches from a mountaintop (height exaggerated) at fractions of the circular speed, inverse-square gravity
-      const R = Math.min(w, h) * 0.27, cx = w / 2, cy = h * 0.58, h0 = 1.3;
+      const R = Math.min(w * 0.62, h) * 0.26, cx = w * 0.31, cy = h * 0.56, h0 = 1.3;
       g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = col.grid(); g.fill(); g.strokeStyle = col.strong(); g.stroke();
       line(g, [[cx - 8, cy - R + 2], [cx, cy - R * h0], [cx + 8, cy - R + 2]], col.muted(), 2);
       const speeds = [0.6, 0.85, 0.975, 1].map((s) => s / Math.sqrt(h0)), cols = [col.a(), col.e(), col.d(), col.c()];
@@ -106,7 +106,8 @@ export const popFigures: QuizFigureRegistry = {
         for (let k = 0; k < 4000; k++) { const r = Math.hypot(x, y), a = -1 / (r * r * r); vx += a * x * dt; vy += a * y * dt; x += vx * dt; y += vy * dt; pts.push([cx + R * x, cy - R * y]); if (Math.hypot(x, y) < 1 || (i === 3 && k > 50 && Math.abs(x) < 0.01 && y > 0)) break; }
         line(g, pts, cols[i], 2);
       });
-      note(g, `${fmt(GR.vCirc / 1000, 1)} km/s: all the way round`, 8, h - 14, col.c(), 'left', 10);
+      const key: [string, string][] = [['short throw: lands', cols[0]], ['longer throw: lands farther', cols[1]], ['faster: misses, loops round', cols[2]], ['circle: all the way round', cols[3]]];
+      key.forEach(([t, c], k) => { const y = cy - 22 + k * 14; line(g, [[cx + R * 1.08 + 4, y], [cx + R * 1.08 + 16, y]], c, 2.4); tag(g, t, cx + R * 1.08 + 20, y, c, 'left', 9); });
       tag(g, 'Earth (mountain exaggerated)', 6, 12, col.muted(), 'left', 10);
       return;
     }
@@ -136,7 +137,7 @@ export const popFigures: QuizFigureRegistry = {
       return;
     }
     const top = h * 0.58, xr: V2 = [0, 2 * SP.T];
-    g.save(); const F = rangeFrame(w, top, xr, [-0.12, 0.12], 44, 10, 8, 22); graphAxes(g, F, xr, [-0.12, 0.12], 'time (s)', 'x (m)');
+    g.save(); const F = rangeFrame(w, top, xr, [-0.12, 0.12], 44, 10, 8, 34); graphAxes(g, F, xr, [-0.12, 0.12], 'time (s)', 'x (m)');
     const ts = lin(0, 2 * SP.T, 200); curve(g, F, ts, ts.map(SP.x), col.a(), 2); g.restore();
     const n = 5, bw = (w - 60) / n;
     for (let i = 0; i < n; i++) {
@@ -222,12 +223,20 @@ export const popFigures: QuizFigureRegistry = {
       arrowPx(g, w * 0.32, b + 10, w * 0.46, b + 10, col.c(), 1.8); arrowPx(g, r + 10, t + 40, r + 10, t + 16, col.c(), 1.8); tag(g, 'current', w * 0.39, b + 22, col.c(), 'center', 10);
       return;
     }
-    const tus = CP.tau * 1e6, xr: V2 = [0, 5 * tus], F = frame(g, w, h, xr, [0, 110], 'time (µs)', 'V (volts)  ·  I (×0.1 mA)');
+    const tus = CP.tau * 1e6, xr: V2 = [0, 5 * tus], F = frame(g, w, h, xr, [0, 110], 'time (µs)', 'V (volts)', 44, 40);
     const ts = lin(0, 5 * tus, 120); curve(g, F, ts, ts.map((t) => CAP.V * Math.exp(-t / tus)), col.a(), 2.4);
-    curve(g, F, ts, ts.map((t) => CAP.V * Math.exp(-t / tus)), col.b(), 1.4, [5, 4]);
+    // current on its own right-hand axis, 0 to 11 mA
+    const YI = (mA: number) => F.Y((mA / 11) * 110);
+    g.save(); g.strokeStyle = col.b(); g.lineWidth = 1.4; g.setLineDash([5, 4]); g.beginPath();
+    ts.forEach((t, k) => { const X = F.X(t), Y = YI(CP.I0 * 1000 * Math.exp(-t / tus)); if (k) g.lineTo(X, Y); else g.moveTo(X, Y); }); g.stroke(); g.restore();
+    const rx = F.box.r; line(g, [[rx, F.box.t], [rx, F.box.b]], col.strong(), 1);
+    for (const mA of [0, 2, 4, 6, 8, 10]) { line(g, [[rx, YI(mA)], [rx + 4, YI(mA)]], col.strong(), 1); tag(g, String(mA), rx + 6, YI(mA), col.b(), 'left', 9); }
+    g.save(); g.translate(w - 8, (F.box.t + F.box.b) / 2); g.rotate(-Math.PI / 2); tag(g, 'I (mA)', 0, 0, col.b(), 'center', 10); g.restore();
     disc(g, F.X(tus), F.Y(CP.Vtau), 4, col.c()); curve(g, F, [tus, tus], [0, CP.Vtau], col.c(), 1, [3, 3]);
     note(g, `τ = ${fmt(tus, 2)} µs: ${fmt(CP.Vtau, 0)} V`, F.X(tus) + 8, F.Y(CP.Vtau) - 10, col.c(), 'left', 10);
     note(g, `starts at ${CAP.V} V and ${fmt(CP.I0 * 1000, 0)} mA`, F.X(1.6 * tus), F.Y(96), col.text(), 'left', 10);
+    line(g, [[F.X(2.6 * tus), F.Y(70)], [F.X(2.6 * tus) + 18, F.Y(70)]], col.a(), 2.4); tag(g, 'voltage (left axis)', F.X(2.6 * tus) + 22, F.Y(70), col.a(), 'left', 9);
+    g.save(); g.setLineDash([5, 4]); line(g, [[F.X(2.6 * tus), F.Y(60)], [F.X(2.6 * tus) + 18, F.Y(60)]], col.b(), 1.6); g.restore(); tag(g, 'current (right axis)', F.X(2.6 * tus) + 22, F.Y(60), col.b(), 'left', 9);
   }, 1.6),
 
   'pop-mag': mini((g, w, h, p) => {
@@ -245,10 +254,13 @@ export const popFigures: QuizFigureRegistry = {
     const names = ['start', 'quarter', 'half', 'three-quarters'], gw = (w - 20) / 4;
     names.forEach((nm, i) => {
       const th = (i * Math.PI) / 2, UE = CP.U * Math.cos(th) ** 2, UB = CP.U * Math.sin(th) ** 2, x0 = 14 + i * gw;
-      bars(g, x0, h - 40, 24, gw - 16, [{ v: UE, label: 'E', color: col.a() }, { v: UB, label: 'B', color: col.d() }], CP.U * 1.1, 4);
+      bars(g, x0, h - 40, w < 340 ? 36 : 24, gw - 16, [{ v: UE, label: '', color: col.a() }, { v: UB, label: '', color: col.d() }], CP.U * 1.1, 4);
       tag(g, nm, x0 + (gw - 16) / 2, h - 14, col.text(), 'center', 10);
     });
     tag(g, `sum ${fmt(CP.U * 1e6, 2)} µJ at every instant`, 14, 10, col.muted(), 'left', 10);
+    const ly = w < 340 ? 24 : 10, lx = w < 340 ? 14 : w - 150;
+    g.fillStyle = col.a(); g.fillRect(lx, ly - 5, 9, 9); tag(g, 'elec.', lx + 12, ly, col.a(), 'left', 9);
+    g.fillStyle = col.d(); g.fillRect(lx + 46, ly - 5, 9, 9); tag(g, 'mag.', lx + 58, ly, col.d(), 'left', 9);
   }, 1.6),
 
   'pop-maxw': mini((g, w, h, p) => {

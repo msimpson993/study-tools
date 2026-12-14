@@ -96,4 +96,4 @@
   - map
   kind: recall
   q: Relativity says Newton's second law is not exactly right. Why is it still fine for the thrown ball?
-  a: Because the correction scales with (v/c)², about 4 × 10⁻¹⁵ for the ball. That is far below any measurement. Relativity reduces to Newton's rule at everyday speeds.
+  a: 'Because the correction is tiny at this speed: (v/c)² is about 4 × 10⁻¹⁵, and relativity changes the ball''s kinetic energy by about 3 parts in 10¹⁵. That is far below any measurement. Relativity reduces to Newton''s rule at everyday speeds.'

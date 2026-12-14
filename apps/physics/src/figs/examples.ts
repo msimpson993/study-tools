@@ -39,7 +39,7 @@ export const exOsc = scene('The mass on a spring', (g, w, h) => {
 });
 
 export const exGas = scene('The gas in a piston', (g, w, h) => {
-  g.fillStyle = col.a(); g.globalAlpha = 0.1; g.fillRect(6, h * 0.25, w - 12, h * 0.75 - 6); g.globalAlpha = 1; tag(g, `bath, ${GAS.T} K`, 10, h * 0.25 + 10, col.muted(), 'left', 10);
+  g.fillStyle = col.a(); g.globalAlpha = 0.1; g.fillRect(6, h * 0.25, w - 12, h * 0.75 - 6); g.globalAlpha = 1; tag(g, `bath, ${GAS.T} K`, w - 8, 12, col.muted(), 'right', 10);
   const frame = (x0: number, cw: number, frac: number, lab: string, seed: number) => {
     const bot = h - 18, full = h * 0.62, top = bot - full * frac;
     line(g, [[x0, h * 0.1], [x0, bot], [x0 + cw, bot], [x0 + cw, h * 0.1]], col.strong(), 2.4);

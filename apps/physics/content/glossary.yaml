@@ -6,7 +6,7 @@
   meaning: where the object is, measured from a chosen origin.
   section: Motion & forces
   units: m
-- term: v (velocity)
+- term: v (velocity, Describing motion)
   meaning: how fast position is changing, with a direction. It is the slope of position against time.
   section: Motion & forces
   units: m/s
@@ -44,7 +44,7 @@
   meaning: 'K = ½mv²: energy of motion. Unit: joule (J).'
   section: Conservation, spin & gravity
   units: J
-- term: U (potential energy)
+- term: U (potential energy, Work and energy)
   meaning: energy stored by position, defined for conservative forces. Near the ground, gravity's is mgh, where h is height above a chosen level.
   section: Conservation, spin & gravity
   units: J
@@ -59,6 +59,9 @@
   meaning: a force acting for a time, F × Δt. It equals the change in momentum. A long soft push and a short hard one can give the same change.
   section: Conservation, spin & gravity
   units: N·s
+- term: Δ (delta)
+  meaning: 'change in: Δt is a change in time, ΔU a change in internal energy.'
+  section: Conservation, spin & gravity
 - term: collision
   meaning: a short, strong interaction. The forces between the colliding objects dwarf outside forces during the hit, so the group is nearly isolated.
   section: Conservation, spin & gravity
@@ -72,7 +75,7 @@
   meaning: The turning twin of position, in radians. One full turn is 2π rad.
   section: Conservation, spin & gravity
   units: rad
-- term: ω (angular velocity)
+- term: ω (angular velocity, Rotation)
   meaning: How fast the angle changes.
   section: Conservation, spin & gravity
   units: rad/s
@@ -80,11 +83,11 @@
   meaning: The twisting effect of a force. Force × its lever arm, the perpendicular distance from the pivot.
   section: Conservation, spin & gravity
   units: N·m
-- term: I (moment of inertia)
+- term: I (moment of inertia, Rotation)
   meaning: 'Resistance to being spun. Mass far from the axis counts more: I = Σ m r².'
   section: Conservation, spin & gravity
   units: kg·m²
-- term: L (angular momentum)
+- term: L (angular momentum, Rotation)
   meaning: L = Iω, the turning twin of momentum. Conserved when no net outside torque acts.
   section: Conservation, spin & gravity
   units: kg·m²/s
@@ -103,6 +106,13 @@
   meaning: the launch speed at which kinetic energy exactly pays off the pull (½mv² = GMm/r), so the object never returns.
   section: Conservation, spin & gravity
   units: m/s
+- term: work–energy theorem
+  meaning: the net work on an object equals its change in kinetic energy.
+  section: Conservation, spin & gravity
+- term: mechanical energy
+  meaning: 'E = K + U: kinetic plus potential energy. It stays constant when only conservative forces do work.'
+  section: Conservation, spin & gravity
+  units: J
 - term: equilibrium
   meaning: the resting position, where the net force is zero.
   section: Oscillations, waves & heat
@@ -118,7 +128,7 @@
   meaning: The largest displacement.
   section: Oscillations, waves & heat
   units: m
-- term: T (period)
+- term: T (period, Oscillations)
   meaning: Time for one full swing.
   section: Oscillations, waves & heat
   units: s
@@ -126,7 +136,7 @@
   meaning: 'f = 1/T: swings per second, in hertz (Hz).'
   section: Oscillations, waves & heat
   units: Hz
-- term: ω (angular frequency)
+- term: ω (angular frequency, Oscillations)
   meaning: ω = 2πf. For a mass on a spring, ω = √(k/m).
   section: Oscillations, waves & heat
   units: rad/s
@@ -143,7 +153,7 @@
   meaning: the distance over which the pattern repeats.
   section: Oscillations, waves & heat
   units: m
-- term: v (wave speed)
+- term: v (wave speed, Waves)
   meaning: How fast the pattern travels. Set by the medium, not by how you shake it.
   section: Oscillations, waves & heat
   units: m/s
@@ -156,7 +166,7 @@
 - term: standing wave
   meaning: waves bouncing between two fixed ends form a fixed pattern. Only wavelengths λ = 2L/n fit, for whole numbers n. These are the resonant frequencies, the notes of a plucked string.
   section: Oscillations, waves & heat
-- term: T (temperature)
+- term: T (temperature, Heat and thermodynamics)
   meaning: how energetic the random motion is. Hotter means faster on average. Measured in kelvin (K), which starts at absolute zero.
   section: Oscillations, waves & heat
   units: K
@@ -168,7 +178,7 @@
   meaning: how much gas there is, counted in moles (1 mol = 6.02 × 10²³ particles).
   section: Oscillations, waves & heat
   units: mol
-- term: R (gas constant)
+- term: R (gas constant, Heat and thermodynamics)
   meaning: R = 8.314 J/(mol·K), in PV = nRT.
   section: Oscillations, waves & heat
   units: J/(mol·K)
@@ -176,7 +186,7 @@
   meaning: k_B = 1.38 × 10⁻²³ J/K, in PV = N k_B T, with N the number of particles.
   section: Oscillations, waves & heat
   units: J/K
-- term: U (internal energy)
+- term: U (internal energy, Heat and thermodynamics)
   meaning: the total energy of the random motions inside. For an ideal gas it depends only on T.
   section: Oscillations, waves & heat
   units: J
@@ -186,6 +196,21 @@
   units: J
 - term: entropy
   meaning: Counts how many particle arrangements match what we see. An isolated system drifts toward more.
+  section: Oscillations, waves & heat
+- term: 'Hooke''s law'
+  meaning: the restoring force of a spring is proportional to the stretch, F = −kx.
+  section: Oscillations, waves & heat
+- term: simple harmonic motion (SHM)
+  meaning: the smooth, sine-shaped repeating motion a spring-like restoring force gives.
+  section: Oscillations, waves & heat
+- term: ideal gas law
+  meaning: 'PV = nRT: the link between pressure, volume, amount and temperature for a dilute gas.'
+  section: Oscillations, waves & heat
+- term: first law of thermodynamics
+  meaning: 'ΔU = Q − W: energy is conserved once heat counts. W is the work done by the system.'
+  section: Oscillations, waves & heat
+- term: second law of thermodynamics
+  meaning: left alone, heat flows from hot to cold, never the reverse.
   section: Oscillations, waves & heat
 - term: q (charge)
   meaning: 'comes in two kinds, positive and negative. Unit: coulomb (C). Total charge is conserved.'
@@ -214,11 +239,11 @@
   meaning: 'Charge and voltage are proportional: Q = CV, with C the capacitance (farad, F).'
   section: Electricity & magnetism
   units: F
-- term: I (current)
+- term: I (current, Current and circuits)
   meaning: 'charge passing a point each second. Unit: ampere (A) = 1 C/s. By convention it points the way positive charge would go. In a metal the electrons go the other way.'
   section: Electricity & magnetism
   units: A
-- term: R (resistance)
+- term: R (resistance, Current and circuits)
   meaning: 'How strongly a part opposes current. Unit: ohm (Ω).'
   section: Electricity & magnetism
   units: Ω
@@ -238,7 +263,7 @@
   meaning: 'The voltage induced around a loop by a changing flux: emf = −dΦ/dt.'
   section: Electricity & magnetism
   units: V
-- term: L (inductance)
+- term: L (inductance, Magnetism)
   meaning: 'How strongly a coil resists a change in its current: V = L dI/dt. Unit: henry (H).'
   section: Electricity & magnetism
   units: H
@@ -258,3 +283,12 @@
   meaning: Planck's constant over 2π, 1.05 × 10⁻³⁴ J·s.
   section: Electricity & magnetism
   units: J·s
+- term: 'Kirchhoff''s laws'
+  meaning: 'current law: the current into a junction equals the current out (charge is conserved). Voltage law: the voltage rises and drops around a closed loop add to zero (energy is conserved), when fields change slowly.'
+  section: Electricity & magnetism
+- term: 'Faraday''s law / Lenz''s law'
+  meaning: a changing magnetic flux through a loop induces a voltage around it; the induced current opposes the change.
+  section: Electricity & magnetism
+- term: 'Maxwell''s equations'
+  meaning: four laws covering all of electricity and magnetism, including that a changing electric field makes a magnetic field.
+  section: Electricity & magnetism
