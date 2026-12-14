@@ -3,58 +3,114 @@
   tags:
   - KIN
   - map
-  kind: recall
+  kind: trap
   q: At the very top of its flight, what are the ball's velocity and its acceleration?
+  choices:
+  - 'Velocity: purely horizontal, 14.1 m/s. Acceleration: 9.81 m/s² downward.'
+  - 'Both velocity and acceleration are zero.'
+  - 'Velocity: zero. Acceleration: 9.81 m/s² downward.'
+  - 'Velocity: purely horizontal, 14.1 m/s. Acceleration: zero.'
+  answer: 0
   a: 'Velocity: purely horizontal, 14.1 m/s (the up-and-down part is zero). Acceleration: still 9.81 m/s² downward. Zero velocity in one direction does not mean zero acceleration.'
+  why: 'At the top the up-and-down velocity has dropped to zero, but the ball still moves sideways at 14.1 m/s, so its velocity is not zero. Gravity keeps changing the velocity by 9.81 m/s every second, including at the top, so the acceleration is not zero either. Zero velocity in one direction does not mean zero acceleration.'
 - id: q-newton
   tags:
   - NEWTON
   - map
-  kind: recall
+  kind: trap
   q: A heavy ball and a light ball are dropped together (no air). Gravity pulls harder on the heavy one. Why don't they land at different times?
+  choices:
+  - 'The heavy ball is pulled harder, but it also resists acceleration more, so the mass cancels and both fall at 9.81 m/s².'
+  - 'Gravity pulls on both balls with the same force, so they fall together.'
+  - 'The heavy ball has more inertia, so it starts falling later, and the two land together.'
+  - 'Weight and mass are the same thing, so a heavier ball is not pulled any harder.'
+  answer: 0
   a: 'The heavy ball is pulled harder, but it also resists acceleration more. Mass appears in both the force (mg) and the resistance (m), so it cancels: a = g for both.'
+  why: 'Gravity does pull harder on the heavy ball: its weight is mg. But mass is also how much an object resists changes in its velocity. By the second law, a = mg ÷ m = g, so the mass cancels and both balls speed up at 9.81 m/s².'
 - id: q-energy
   tags:
   - ENERGY
   - map
-  kind: recall
+  kind: trap
   q: Two balls are thrown from the same spot at the same speed, one straight up and one straight down (no air). Which hits the ground faster?
-  a: They hit at the same speed. Both start with the same energy at the same height, so both end with the same kinetic energy. Energy ignores direction. (The one thrown up takes longer to arrive.)
+  choices:
+  - 'They hit at the same speed.'
+  - 'The one thrown down hits faster, because it never has to slow down.'
+  - 'The one thrown up hits faster, because it falls from higher up.'
+  - 'The one thrown up hits faster, because gravity speeds it up for longer.'
+  answer: 0
+  a: 'They hit at the same speed. Both start with the same energy at the same height, so both end with the same kinetic energy. Energy ignores direction. (The one thrown up takes longer to arrive.)'
+  why: 'Both start at the same height with the same speed, so both start with the same mechanical energy. At the ground, the same energy means the same speed. Energy gives speed, not direction. The one thrown up does fall from higher and is in the air longer, but it slows to a stop on the way up first, so it arrives at the same speed, just later.'
 - id: q-mom
   tags:
   - MOM
   - map
-  kind: recall
+  kind: recognize
   q: A firework shell explodes at the top of its arc and sends pieces in every direction (no air). Where does the shell's centre of mass go?
-  a: It carries on along the original arc. The blast forces are internal and cancel in the total. Only gravity, which is outside, acts, so the centre of mass does not notice the explosion.
+  choices:
+  - 'It carries on along the original arc.'
+  - 'It stops at the explosion point and then falls straight down.'
+  - 'It drops straight down from the explosion point.'
+  - 'It follows whichever piece is heaviest.'
+  answer: 0
+  a: 'It carries on along the original arc. The blast forces are internal and cancel in the total. Only gravity, which is outside, acts, so the centre of mass does not notice the explosion.'
+  why: 'The centre of mass moves as if all the mass sat there and only outside forces acted on it. The blast forces are between the pieces, so they cancel in the total. Only gravity acts from outside, so the centre of mass keeps following the arc the whole shell was on.'
 - id: q-rot
   tags:
   - ROT
   - map
-  kind: recall
+  kind: trap
   q: A spinning skater pulls her arms in. What happens to her spin rate, and why?
-  a: She spins faster. No outside torque acts, so angular momentum L = Iω is fixed. Pulling her arms in lowers I, so ω must rise.
+  choices:
+  - 'She spins faster, because her angular momentum stays the same while her moment of inertia gets smaller.'
+  - 'She spins slower, because pulling her arms in takes energy out of her spin.'
+  - 'Her spin rate stays the same, because angular momentum is conserved.'
+  - 'She spins faster, because her angular momentum increases.'
+  answer: 0
+  a: 'She spins faster. No outside torque acts, so angular momentum L = Iω is fixed. Pulling her arms in lowers I, so ω must rise.'
+  why: 'No outside torque acts, so the angular momentum L = Iω stays fixed. Pulling her arms in brings mass closer to the axis, which lowers I. With L fixed and I smaller, ω must rise. What stays the same is the angular momentum, not the spin rate.'
 - id: q-grav
   tags:
   - GRAV
   - map
-  kind: recall
+  kind: trap
   q: Astronauts float inside the space station, 400 km up. Is there gravity there?
-  a: Yes, about 89% of the pull at the ground. They and the station are falling together around Earth, so nothing pushes on them from the floor. That is why they float.
+  choices:
+  - 'Yes, about 89% of the pull at the ground. They float because they and the station are falling together.'
+  - 'No. Gravity ends a few hundred kilometres above the ground, which is why they float.'
+  - 'Yes, but only a tiny fraction of the pull at the ground, which is why they float.'
+  - 'Yes, the same pull as at the ground, but the station shields them from it.'
+  answer: 0
+  a: 'Yes, about 89% of the pull at the ground. They and the station are falling together around Earth, so nothing pushes on them from the floor. That is why they float.'
+  why: 'Gravity falls with distance, but slowly: 400 km is only about 6% of Earth''s radius farther out, and the pull there is still about 89% of its value at the ground. The astronauts float because they and the station are in free fall together around Earth, not because gravity is gone.'
 - id: q-osc
   tags:
   - OSC
   - map
-  kind: recall
+  kind: trap
   q: You pull the mass back twice as far before letting go. Is each swing longer, shorter, or the same?
-  a: The same. The pull is twice as strong but there is twice as far to go, and the two cancel in the period. Only the mass and the stiffness set it (ideal spring).
+  choices:
+  - 'The same. The pull is twice as strong, but there is twice as far to go.'
+  - 'Longer, because there is twice as far to travel.'
+  - 'Shorter, because the spring pulls back twice as hard.'
+  - 'Longer, because the spring stores four times as much energy.'
+  answer: 0
+  a: 'The same. The pull is twice as strong but there is twice as far to go, and the two cancel in the period. Only the mass and the stiffness set it (ideal spring).'
+  why: 'A bigger swing does mean a longer trip, but the spring also pulls back twice as hard, so the mass moves faster. For an ideal spring the two effects cancel, and the period depends only on the mass and the stiffness. The extra stored energy goes into faster motion, not a longer swing.'
 - id: q-wave
   tags:
   - WAVE
   - map
-  kind: recall
+  kind: trap
   q: You shake one end of a rope twice as fast. The rope is unchanged. What happens to the wave's speed and wavelength?
-  a: The speed is unchanged, because the rope sets it. The wavelength halves, since v = fλ and f has doubled.
+  choices:
+  - 'The speed stays the same and the wavelength halves.'
+  - 'The speed doubles and the wavelength stays the same.'
+  - 'The speed doubles and the wavelength doubles.'
+  - 'The speed stays the same and the wavelength doubles.'
+  answer: 0
+  a: 'The speed is unchanged, because the rope sets it. The wavelength halves, since v = fλ and f has doubled.'
+  why: 'The speed is set by the rope (its tension and its mass per metre), not by how you shake it. Shaking twice as fast doubles the frequency. Since v = fλ and v is unchanged, λ must halve.'
 - id: q-therm
   tags:
   - THERM
@@ -73,9 +129,16 @@
   tags:
   - CIRC
   - map
-  kind: recall
+  kind: trap
   q: You discharge the same charged capacitor through a larger resistor. Does it lose more energy, less, or the same?
-  a: The same total, ½CV₀². A larger resistor only makes it slower (τ = RC is bigger).
+  choices:
+  - 'The same total. A larger resistor only makes the discharge slower.'
+  - 'More, because a larger resistor turns more energy into warmth.'
+  - 'Less, because a larger resistor lets less current through.'
+  - 'Less, because the discharge takes longer.'
+  answer: 0
+  a: 'The same total, ½CV₀². A larger resistor only makes it slower (τ = RC is bigger).'
+  why: 'The stored energy is ½CV₀², set by the capacitor and its starting voltage, not by the resistor. All of it ends as warmth in the resistor. A larger resistor makes the current smaller at every moment, but it also makes the discharge last longer, and the two balance. So a larger resistor makes the discharge slower, not smaller.'
 - id: q-mag
   tags:
   - MAG
