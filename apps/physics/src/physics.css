@@ -6,8 +6,8 @@
 @media (max-width: 480px) {
   .topbar .in { gap: .3rem !important; padding-left: .4rem !important; padding-right: .4rem !important; }
 }
-/* 320 px: the full title cannot fit beside the buttons on one line, so let it wrap onto two lines inside the bar */
-@media (max-width: 359px) {
+/* 320 and 360 px: the full title cannot fit beside the buttons on one line, so let it wrap onto two lines inside the bar */
+@media (max-width: 389px) {
   .topbar.topbar { height: auto; }
   .topbar .ttl { white-space: normal !important; overflow: visible !important; text-overflow: clip; line-height: 1.15; }
   .topbar .in { padding-left: .35rem; padding-right: .35rem; gap: .3rem; }
@@ -21,4 +21,16 @@
   #app .st-copy { width: 44px !important; height: 44px !important; }
   #app .cm-zoom .tbtn { min-width: 44px; }
   #app .cm-panel .path a { min-width: 44px; justify-content: center; }
+}
+/* PHYS-43: "Meet the example" and "Next question" links at least 44 px tall on phones */
+@media (max-width: 480px) {
+  #app .item-link[data-testid=meet-example], #app a.pop-next-link { min-height: 44px !important; display: inline-flex; align-items: center; box-sizing: border-box; }
+}
+/* PHYS-43: header icon buttons 44 px wide on phones. At 390 px the gaps and the side padding of Variables/Hub shrink so the full title still fits. */
+@media (max-width: 480px) and (min-width: 360px) {
+  .topbar .in > button.tbtn[data-testid=sidebar-toggle], .topbar .in > button.tbtn.icon, .topbar .in > button[data-testid=theme-toggle] { min-width: 44px !important; }
+}
+@media (max-width: 480px) and (min-width: 390px) {
+  .topbar .in { gap: .15rem !important; padding-left: .3rem !important; padding-right: .3rem !important; }
+  .topbar .in > .tbtn:not(.icon), .topbar .in > a.tbtn { padding-left: .35rem !important; padding-right: .35rem !important; }
 }
