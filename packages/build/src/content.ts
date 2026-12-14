@@ -338,7 +338,7 @@ export function loadApp(appDir: string): { content: AppContent; warnings: string
   more.forEach((m, i) => problems.push(...sceneProblems(m.id, m.overlays, `subject.yaml runningExample.moreScenes[${i}]`, m.params, m.diagram)));
   // Example nodes: each sits on a real box, and draws exactly one live thing (a core scene, or a figure the app registers)
   const refs = (re as { refs?: { id: string; at: string; label: string; title: string; scene?: { id: string; overlays?: string[]; params?: Record<string, number>; diagram?: unknown }; figure?: string; preset?: string; panels?: string[]; caption?: string; question?: string; about: string; numbers: string }[] } | undefined)?.refs ?? [];
-  const refsR = refs.map((r) => ({ ...r, about: block(r.about, `runningExample.refs.${r.id}.about`), numbers: block(r.numbers, `runningExample.refs.${r.id}.numbers`), caption: r.caption ? inline(r.caption, `runningExample.refs.${r.id}.caption`) : undefined }));
+  const refsR = refs.map((r) => ({ ...r, about: block(r.about, `runningExample.refs.${r.id}.about`), numbers: block(r.numbers, `runningExample.refs.${r.id}.numbers`), caption: r.caption ? inline(r.caption, `runningExample.refs.${r.id}.caption`) : undefined, comesBackWhy: (r as { comesBackWhy?: Record<string, string> }).comesBackWhy ? Object.fromEntries(Object.entries((r as { comesBackWhy?: Record<string, string> }).comesBackWhy!).map(([k, v]) => [k, inline(v, `runningExample.refs.${r.id}.comesBackWhy.${k}`)])) : undefined }));
   { const seenRef = new Set<string>();
     refs.forEach((r, i) => {
       const where = `subject.yaml runningExample.refs[${i}] (${r.id})`;
@@ -354,6 +354,8 @@ export function loadApp(appDir: string): { content: AppContent; warnings: string
         const mm = maps.find((x) => x.id === mid); if (!mm) { problems.push(`${where}: comesBack map "${mid}" is not a map`); continue; }
         for (const b of ids) { const n = mm.nodes.find((x) => x.id === b); if (!n) problems.push(`${where}: comesBack.${mid} "${b}" is not a box on that map`); else if (!(n.examples ?? []).includes(r.id)) problems.push(`${where}: comesBack.${mid} "${b}" does not list ${r.id} in its examples`); }
       }
+      { const cbw = (r as { comesBackWhy?: Record<string, string> }).comesBackWhy, cbIds = new Set(Object.values((r as { comesBack?: Record<string, string[]> }).comesBack ?? {}).flat());
+        for (const b of Object.keys(cbw ?? {})) if (!cbIds.has(b)) problems.push(`${where}: comesBackWhy "${b}" is not in its comesBack list`); }
       if (r.figure) { const fd = figuresR.find((f: any) => f.id === r.figure) as any; if (!fd) problems.push(`${where}: figure "${r.figure}" is not in figures.yaml`); else if (r.preset && !(fd.presets ?? []).some((p: any) => p.id === r.preset)) problems.push(`${where}: figure "${r.figure}" has no preset "${r.preset}"`); }
     }); }
   // boxes' `examples` name real Example nodes, and a host box always uses its own example

@@ -241,6 +241,8 @@ export interface ExampleRef {
   numbers: string;
   /** per map id: the boxes under "Where this example comes back", in this order (else derived: exampleComesBack) */
   comesBack?: Record<string, string[]>;
+  /** optional one-line whys for the comes-back list, per box id (shown instead of the box's own exampleWhy, which stays in the box pop-up) */
+  comesBackWhy?: Record<string, string>;
 }
 /** A subject-level scene reference (runningExample.scene / moreScenes). */
 export interface SceneRef { id: string; title?: string; overlays?: string[]; params?: Record<string, number>; caption?: string; diagram?: DiagramSpec | string | string[] }

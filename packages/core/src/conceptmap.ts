@@ -565,6 +565,8 @@ const sideTag = (e: MapEdge, m: MapDef) => (m.edges.some((x) => x.from === e.to 
     }
     const ex = p.example ?? n.addsToExample;
     if (ex) out.push(row('pop-example', 'On the running example:', ex, 'adds-to-example'));
+    // when the Example nodes carry their own comes-back whys (comesBackWhy), the box's exampleWhy is the box pop-up's line instead
+    if (n.exampleWhy && exRefs.some((r) => r.comesBackWhy)) out.push(row('pop-example-why', 'Why this example:', n.exampleWhy, 'pop-example-why'));
     out.push(...meetLinks(n, m));
     // the chain goes THROUGH the lines: each outgoing (solid) line's question is a link that opens that line's pop-up
     const outs = nextOrder(n.id, m), fork = outs.length > 1 && outs.some((e) => e.side);
@@ -682,7 +684,7 @@ const sideTag = (e: MapEdge, m: MapDef) => (m.edges.some((x) => x.from === e.to 
         const back = r.comesBack?.[m.id] ?? exampleComesBack(m, exRefs, r.id);
         if (back.length) {
           const ul = h('ul', { class: 'ref-back', dataset: { testid: 'ref-comesback' } });
-          for (const id of back) { const n = m.nodes.find((x) => x.id === id)!; ul.append(h('li', null, h('a', { href: '#', dataset: { node: id, testid: 'ref-comesback-link' }, onclick: (ev: Event) => { ev.preventDefault(); refFrom = null; openNode(id); } }, n.label), ...(n.exampleWhy ? [h('span', { class: 'ref-why', dataset: { testid: 'ref-comesback-why' }, html: `: ${n.exampleWhy}` })] : []))); }
+          for (const id of back) { const n = m.nodes.find((x) => x.id === id)!; ul.append(h('li', null, h('a', { href: '#', dataset: { node: id, testid: 'ref-comesback-link' }, onclick: (ev: Event) => { ev.preventDefault(); refFrom = null; openNode(id); } }, n.label), ...((r.comesBackWhy?.[id] ?? n.exampleWhy) ? [h('span', { class: 'ref-why', dataset: { testid: 'ref-comesback-why' }, html: `: ${r.comesBackWhy?.[id] ?? n.exampleWhy}` })] : []))); }
           panel.append(h('h4', { class: 'ref-h' }, 'Where this example comes back'), ul);
         }
       }

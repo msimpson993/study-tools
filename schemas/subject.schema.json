@@ -577,6 +577,11 @@
                 "additionalProperties": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
                 "description": "Per map id: the boxes listed under 'Where this example comes back', in this order (each must use the example). Without it the list is derived from the boxes' examples."
               },
+              "comesBackWhy": {
+                "type": "object",
+                "additionalProperties": { "type": "string", "minLength": 3 },
+                "description": "Optional per box id: the one-line why shown beside that box under 'Where this example comes back' (instead of the box's exampleWhy, which then shows only in the box pop-up)."
+              },
               "panels": {
                 "type": "array",
                 "items": {
