@@ -90,7 +90,7 @@ export const popFigures: QuizFigureRegistry = {
     clear(g, w, h);
     if (panel(p) === 'a') { const F = arc(g, w, h, { spin: true }); note(g, 'same arc as without spin', F.X(22), F.Y(3), col.muted(), 'center', 10); return; }
     bars(g, 24, h - 40, 30, w - 48, [{ v: B.K0, label: 'centre moving', color: col.a(), value: `${fmt(B.K0, 0)} J` }, { v: B.Krot, label: 'spin', color: col.b(), value: `${fmt(B.Krot, 2)} J` }], B.K0 * 1.15, 40);
-    tag(g, `kinetic energy at launch, ${BALL.spin_rps} turns/s`, 24, 12, col.muted(), 'left', 10);
+    tag(g, `kinetic energy at launch, ${BALL.spin_rps} turns/s`, 4, 12, col.muted(), 'left', 10);
   }, 1.5),
 
   'pop-grav': mini((g, w, h, p) => {
@@ -163,7 +163,7 @@ export const popFigures: QuizFigureRegistry = {
     }
     const sets = [[5, 16], [10.5, 10.5], [16, 5]];
     sets.forEach(([a, b], k) => row(rh * (k + 0.62), amp * 0.6, (i) => pulse(i, a) + pulse(i, b)));
-    tag(g, 'meeting: heights add', w - 6, rh * 1.15, col.muted(), 'right', 9);
+    tag(g, 'meeting: heights add', w - 6, rh * 2.15, col.muted(), 'right', 9);
   }, 1.5),
 
   'pop-therm': mini((g, w, h, p) => {
@@ -219,7 +219,7 @@ export const popFigures: QuizFigureRegistry = {
       tag(g, `R = ${CAP.R / 1000} kΩ`, r + 12, my, col.b(), 'left', 11);
       const sx = w / 2; g.clearRect(sx - 14, t - 3, 28, 6); line(g, [[sx - 14, t], [sx + 10, t - 10]], col.text(), 1.8); disc(g, sx - 14, t, 2.5, col.text()); disc(g, sx + 14, t, 2.5, col.text());
       tag(g, 'switch', sx, t - 18, col.muted(), 'center', 10);
-      arrowPx(g, w * 0.32, b + 10, w * 0.46, b + 10, col.c(), 1.8); arrowPx(g, r + 10, t + 16, r + 10, t + 40, col.c(), 1.8); tag(g, 'current', w * 0.39, b + 22, col.c(), 'center', 10);
+      arrowPx(g, w * 0.32, b + 10, w * 0.46, b + 10, col.c(), 1.8); arrowPx(g, r + 10, t + 40, r + 10, t + 16, col.c(), 1.8); tag(g, 'current', w * 0.39, b + 22, col.c(), 'center', 10);
       return;
     }
     const tus = CP.tau * 1e6, xr: V2 = [0, 5 * tus], F = frame(g, w, h, xr, [0, 110], 'time (µs)', 'V (volts)  ·  I (×0.1 mA)');
