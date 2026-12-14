@@ -257,4 +257,8 @@ describe('physics (map-only first build)', () => {
     for (const m of c.maps) { for (const n of m.nodes) counts[m.id + '/' + n.id] = boxBodyWords(n); for (const e of m.edges) counts[m.id + '/line ' + e.from + '->' + e.to] = lineBodyWords(e); }
     expect(capReport('physics', counts)).toEqual([]);
   });
+  it('passes the Review section intro through (PHYS-41)', () => {
+    const c = load();
+    expect(c.subject.sections.find((s) => s.kind === 'review')?.intro).toBe('One item for now, the map in one pass, with a 14-question self-test. Mini exams arrive later, with the deep dives.');
+  });
 });

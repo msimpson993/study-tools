@@ -298,7 +298,7 @@ export function loadApp(appDir: string): { content: AppContent; warnings: string
       if (!exists(f)) { problems.push(`sections: missing ${path.relative(appDir, f)}`); return s; }
       return { id: s.id, title: s.title, kind: s.kind, html: block(fs.readFileSync(f, 'utf8'), `sections/${s.id}.md`) };
     }
-    return { id: s.id, title: s.title, kind: s.kind };
+    return { id: s.id, title: s.title, kind: s.kind, ...(s.intro ? { intro: s.intro } : {}) };
   });
   if (!hasTabs && subject.sections && subject.sections[0] && subject.sections[0].kind !== 'map') problems.push('subject.yaml: the first section must be the map (map-first rule)');
 
