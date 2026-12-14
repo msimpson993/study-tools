@@ -1,0 +1,41 @@
+# The four Example-node drawings (src/figs/examples.ts). Picture only: no controls.
+- id: ex-ball
+  title: "The thrown ball"
+  x: "across (drawing)"
+  y: "up (drawing)"
+  legend:
+    - label: "the thrown ball"
+      color: var(--cyan)
+  howToRead: "The running example's drawing, shown in its Example node's introduction."
+  controls: []
+  presets: []
+- id: ex-osc
+  title: "The mass on a spring"
+  x: "across (drawing)"
+  y: "up (drawing)"
+  legend:
+    - label: "the mass on a spring"
+      color: var(--cyan)
+  howToRead: "The running example's drawing, shown in its Example node's introduction."
+  controls: []
+  presets: []
+- id: ex-gas
+  title: "The gas in a piston"
+  x: "across (drawing)"
+  y: "up (drawing)"
+  legend:
+    - label: "the gas in a piston"
+      color: var(--cyan)
+  howToRead: "The running example's drawing, shown in its Example node's introduction."
+  controls: []
+  presets: []
+- id: ex-cap
+  title: "The charged capacitor"
+  x: "across (drawing)"
+  y: "up (drawing)"
+  legend:
+    - label: "the charged capacitor"
+      color: var(--cyan)
+  howToRead: "The running example's drawing, shown in its Example node's introduction."
+  controls: []
+  presets: []

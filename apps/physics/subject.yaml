@@ -1,0 +1,164 @@
+# Physics (map-only build, Dec 2026). Example introductions and comes-back lists: the Physics Tutor's text, verbatim (tutor-response.md §4).
+id: physics
+title: Classical Physics
+quizOrder: chain
+centralQuestion: How do you predict what a physical system will do next?
+blurb: 'A map-first overview of undergraduate classical physics: describing motion, forces, energy, momentum, rotation and gravity, then oscillations, waves and heat, then electricity, magnetism and light, and where the classical picture stops. Drawn on four running examples (a thrown ball, a mass on a spring, a gas in a piston and a charged capacitor that becomes an LC circuit), each joining where the map needs it. Deep dives come later, topic by topic.'
+archetype: guide
+categories:
+- id: c0
+  label: Motion & forces
+- id: c1
+  label: Conservation, spin & gravity
+- id: c2
+  label: Oscillations, waves & heat
+- id: c3
+  label: Electricity & magnetism
+sections:
+- id: map
+  title: The question map
+  kind: map
+- id: quiz
+  title: Self-check
+  kind: quiz
+- id: review
+  title: Review
+  kind: review
+- id: glossary
+  title: Variables & terms
+  kind: glossary
+runningExample:
+  title: A thrown ball, a mass on a spring, a gas in a piston and a charged capacitor
+  summary: 'Four drawn systems run through the map: a thrown ball carries it from the start, and a mass on a spring, a gas in a piston and a charged capacitor (later an LC circuit) join where the map needs them. Each is its own dashed Example node beside the box where it first appears.'
+  refs:
+  - id: ball
+    at: KIN
+    label: the thrown ball
+    title: A thrown ball
+    question: What's the running example?
+    figure: ex-ball
+    panels:
+    - scene
+    caption: A ball thrown at 20 m/s, 45° above the horizontal, with no air. Dots every 0.25 s.
+    about: |
+      - **What it is:** a ball thrown across level ground, treated as a single point, with no air.
+      - **Why we use it:** it is the simplest motion with a curved path: one object, nothing else to track. It can carry the map from describing motion through forces, energy, momentum, spin and gravity, and each new tool can be checked against an answer we already have.
+      - **What we ask of it:** where is it, how fast is it moving, and where does it land?
+      - **Later:** other examples join where the ball cannot show an idea, each with a reason.
+    numbers: |
+      - **Launch:** 20 m/s at 45°, so 14.1 m/s along the ground and 14.1 m/s upward.
+      - **Acceleration:** 9.81 m/s² downward, constant.
+      - **Flight:** it reaches the top after 1.44 s, at a height of 10.2 m, and lands after 2.88 s, 40.8 m away.
+    comesBack:
+      chain:
+      - THERM
+      - LIMITS
+    comesBackWhy:
+      THERM: Where does the energy go when a catch removes it?
+      LIMITS: How accurate is the classical answer for it?
+  - id: osc
+    at: OSC
+    label: the mass on a spring
+    title: A mass on a spring
+    question: Meet the second running example
+    figure: ex-osc
+    panels:
+    - scene
+    caption: A 0.50 kg block on a 20 N/m spring, pulled out 0.10 m. The pendulum in the corner is its cousin.
+    about: |
+      - **What it is:** a block on a frictionless table, joined to a wall by a spring. Pull it aside and let go.
+      - **Why this example now:** the ball's path never repeats: it goes up and lands. And gravity pulls it the same way wherever it is. To explain repetition we need a force that depends on where the object is. A spring pulls back harder the farther it is stretched. The frictionless table keeps gravity out of the picture.
+      - **Its cousin:** a pendulum is pulled back by gravity's sideways part. For small swings it behaves the same way, with a period of 2π√(L/g): 2.0 s for L = 1.0 m.
+      - **What we ask of it:** how often does it swing, how fast does it go, and where is its energy?
+    numbers: |
+      - **Mass:** 0.50 kg. **Spring stiffness:** 20 N/m (2.0 N to hold it 0.10 m out).
+      - **Start:** pulled out 0.10 m from rest, released.
+      - **Natural swing:** ω = √(k/m) = 6.32 rad/s, so one swing takes 0.99 s.
+      - **Energy:** 0.10 J in the stretched spring at the start.
+    comesBack:
+      chain:
+      - WAVE
+      - MAG
+      - LIMITS
+    comesBackWhy:
+      WAVE: What happens when many of them are linked in a row?
+      MAG: Does anything else in physics swing the same way?
+      LIMITS: Is it large enough to count as classical?
+  - id: gas
+    at: THERM
+    label: the gas in a piston
+    title: Gas in a piston
+    question: Meet the third running example
+    figure: ex-gas
+    panels:
+    - scene
+    caption: Air in a cylinder at 300 K, squeezed from 1.0 L to 0.50 L by a piston. The bath keeps the temperature fixed.
+    about: |
+      - **What it is:** air in a sealed cylinder closed by a movable piston, held at a fixed temperature by a bath around it. Treated as a dilute, ideal gas.
+      - **Why this example now:** the earlier examples had one or a few moving parts, so a handful of numbers described each state. A gas has about 10²² particles in a litre, and we cannot follow them. The piston shows pressure, volume and work done on the gas in one drawing.
+      - **What we ask of it:** how are pressure, volume and temperature linked, and what do work and heat do when we squeeze it?
+    numbers: |
+      - **State:** 1.00 L at 300 K and 101.3 kPa (one atmosphere): 0.0406 mol, or 2.45 × 10²² molecules.
+      - **Typical molecular speed:** about 517 m/s, with average kinetic energy 6.2 × 10⁻²¹ J per molecule.
+      - **Squeeze to 0.50 L at constant temperature:** pressure doubles to 202.7 kPa; 70.2 J of work goes in and, since the internal energy does not change, 70.2 J leaves as heat.
+    comesBack:
+      chain:
+      - LIMITS
+    comesBackWhy:
+      LIMITS: Does classical energy counting hold for air?
+  - id: cap
+    at: ESTAT
+    label: the charged capacitor
+    title: A charged capacitor
+    question: Meet the fourth running example
+    figure: ex-cap
+    panels:
+    - scene
+    caption: Two plates 10 cm square, 1.0 mm apart, charged to 100 V. Field arrows run from the + plate to the − plate.
+    about: |
+      - **What it is:** two flat metal plates with air between them, holding equal and opposite charges. Edge effects are ignored.
+      - **Why this example now:** the earlier forces were contact pushes, a spring's pull and gravity. Here the charges are held apart by nothing but their own attraction, with a field between them and energy stored in that field. The plates also make the field simple: uniform.
+      - **What we ask of it:** how strong is the field, how much charge does it hold, and how much energy?
+    numbers: |
+      - **Plates:** 10 cm × 10 cm (0.010 m²), 1.0 mm apart, at 100 V.
+      - **Capacitance:** C = ε₀A/d = 88.5 pF.
+      - **Charge:** Q = CV = 8.85 nC on each plate (+ on one, − on the other).
+      - **Field:** E = V/d = 100,000 V/m between the plates.
+      - **Stored energy:** ½CV² = 0.44 µJ.
+    comesBack:
+      chain:
+      - CIRC
+      - MAG
+      - MAXW
+    comesBackWhy:
+      CIRC: What if its charge could move?
+      MAG: What else can act on it?
+      MAXW: What does its changing field do?
+glossaryTopics:
+  root: Motion & forces
+  KIN: Motion & forces
+  NEWTON: Motion & forces
+  ENERGY: Conservation, spin & gravity
+  MOM: Conservation, spin & gravity
+  ROT: Conservation, spin & gravity
+  GRAV: Conservation, spin & gravity
+  OSC: Oscillations, waves & heat
+  WAVE: Oscillations, waves & heat
+  THERM: Oscillations, waves & heat
+  ESTAT: Electricity & magnetism
+  CIRC: Electricity & magnetism
+  MAG: Electricity & magnetism
+  MAXW: Electricity & magnetism
+  LIMITS: Electricity & magnetism
+hub:
+  order: 5
+expect:
+  maps: 1
+  nodes: 15
+  edges: 14
+  dives: 0
+  review: 1
+  quiz: 14
+  examples: 0
+  glossary: 68
+  figures: 4

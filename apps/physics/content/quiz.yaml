@@ -1,0 +1,99 @@
+# One quick check per box (the tutor's quick checks and answers, verbatim); tag "map" is the Review page's self-test.
+- id: q-kin
+  tags:
+  - KIN
+  - map
+  kind: recall
+  q: At the very top of its flight, what are the ball's velocity and its acceleration?
+  a: 'Velocity: purely horizontal, 14.1 m/s (the up-and-down part is zero). Acceleration: still 9.81 m/s² downward. Zero velocity in one direction does not mean zero acceleration.'
+- id: q-newton
+  tags:
+  - NEWTON
+  - map
+  kind: recall
+  q: A heavy ball and a light ball are dropped together (no air). Gravity pulls harder on the heavy one. Why don't they land at different times?
+  a: 'The heavy ball is pulled harder, but it also resists acceleration more. Mass appears in both the force (mg) and the resistance (m), so it cancels: a = g for both.'
+- id: q-energy
+  tags:
+  - ENERGY
+  - map
+  kind: recall
+  q: Two balls are thrown from the same spot at the same speed, one straight up and one straight down (no air). Which hits the ground faster?
+  a: They hit at the same speed. Both start with the same energy at the same height, so both end with the same kinetic energy. Energy ignores direction. (The one thrown up takes longer to arrive.)
+- id: q-mom
+  tags:
+  - MOM
+  - map
+  kind: recall
+  q: A firework shell explodes at the top of its arc and sends pieces in every direction (no air). Where does the shell's centre of mass go?
+  a: It carries on along the original arc. The blast forces are internal and cancel in the total. Only gravity, which is outside, acts, so the centre of mass does not notice the explosion.
+- id: q-rot
+  tags:
+  - ROT
+  - map
+  kind: recall
+  q: A spinning skater pulls her arms in. What happens to her spin rate, and why?
+  a: She spins faster. No outside torque acts, so angular momentum L = Iω is fixed. Pulling her arms in lowers I, so ω must rise.
+- id: q-grav
+  tags:
+  - GRAV
+  - map
+  kind: recall
+  q: Astronauts float inside the space station, 400 km up. Is there gravity there?
+  a: Yes, about 89% of the pull at the ground. They and the station are falling together around Earth, so nothing pushes on them from the floor. That is why they float.
+- id: q-osc
+  tags:
+  - OSC
+  - map
+  kind: recall
+  q: You pull the mass back twice as far before letting go. Is each swing longer, shorter, or the same?
+  a: The same. The pull is twice as strong but there is twice as far to go, and the two cancel in the period. Only the mass and the stiffness set it (ideal spring).
+- id: q-wave
+  tags:
+  - WAVE
+  - map
+  kind: recall
+  q: You shake one end of a rope twice as fast. The rope is unchanged. What happens to the wave's speed and wavelength?
+  a: The speed is unchanged, because the rope sets it. The wavelength halves, since v = fλ and f has doubled.
+- id: q-therm
+  tags:
+  - THERM
+  - map
+  kind: recall
+  q: The skater's catch removed almost all of the ball's 15 J of kinetic energy. Where did it go?
+  a: 'Into random motion of the molecules of the ball, glove and air: thermal energy, a tiny temperature rise. Energy is conserved once heat is counted.'
+- id: q-estat
+  tags:
+  - ESTAT
+  - map
+  kind: recall
+  q: A charged capacitor is disconnected, so its charge is fixed. You pull the plates apart to double the gap. What happens to the field between them, to the voltage, and to the stored energy?
+  a: The field stays the same (it depends on charge per area). The voltage doubles (V = Ed). The stored energy doubles. The extra energy is the work you did pulling against the plates' attraction.
+- id: q-circ
+  tags:
+  - CIRC
+  - map
+  kind: recall
+  q: You discharge the same charged capacitor through a larger resistor. Does it lose more energy, less, or the same?
+  a: The same total, ½CV₀². A larger resistor only makes it slower (τ = RC is bigger).
+- id: q-mag
+  tags:
+  - MAG
+  - map
+  kind: recall
+  q: At the instant the capacitor's voltage is zero, where is the circuit's energy and what is the current doing?
+  a: 'All the energy is in the coil''s magnetic field and the current is at its peak (0.30 A). This is the mass at the centre of its swing: fastest, with the spring relaxed.'
+- id: q-maxw
+  tags:
+  - MAXW
+  - map
+  kind: recall
+  q: A radio transmitter at 5.35 MHz and a green lamp at 540 THz both send waves into a vacuum. Which wave is longer, and which is faster?
+  a: 'The radio wave is far longer (56 m against about 0.56 µm: λ = c/f). Neither is faster: all EM waves travel at c in vacuum.'
+- id: q-limits
+  tags:
+  - LIMITS
+  - map
+  kind: recall
+  q: Relativity says Newton's second law is not exactly right. Why is it still fine for the thrown ball?
+  a: Because the correction scales with (v/c)², about 4 × 10⁻¹⁵ for the ball. That is far below any measurement. Relativity reduces to Newton's rule at everyday speeds.
