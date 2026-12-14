@@ -164,7 +164,7 @@ export interface FigureDef {
   height?: number;
 }
 
-export interface SectionDef { id: string; title: string; kind: 'map' | 'dives' | 'md' | 'quiz' | 'board' | 'glossary' | 'figures' | 'review'; html?: string }
+export interface SectionDef { id: string; title: string; intro?: string; kind: 'map' | 'dives' | 'md' | 'quiz' | 'board' | 'glossary' | 'figures' | 'review'; html?: string }
 export interface Subject {
   id: string;
   /** practice sets that belong to no box (never in a box or subtree quiz); questions carry the tag, cards show the label */
@@ -180,7 +180,7 @@ export interface Subject {
   quizFigures?: string[];
   /** ids of the opt-in sound examples this app registers; pop.audio ids are validated against it */
   audio?: string[];
-  runningExample?: { title: string; summary: string; details?: string; /** which core example scene draws it (`cart`, `tine`) and the overlays of the small hero on the map page */ scene?: SceneRef; /** further scenes (more than one running example): the map hero switches between them, dives pick one with exampleScene.scene */ moreScenes?: SceneRef[]; /** Example nodes on the map: each beside its host box, opening the example's introduction; never part of the Next/Back chain */ refs?: ExampleRef[] };
+  runningExample?: { title: string; summary: string; details?: string; /** which core example scene draws it (`cart`, `tine`) and the overlays of the small hero on the map page */ scene?: SceneRef; /** further scenes (more than one running example): the map hero switches between them, dives pick one with exampleScene.scene */ moreScenes?: SceneRef[]; /** Example nodes on the map: each beside its host box, opening the example's introduction; never part of the Next/Back chain */ refs?: ExampleRef[]; /** opt-in: an Example node's 'Where this example comes back' list shows only boxes the reader has already opened (never later boxes as a teaser); with none yet, a short neutral line */ comesBackSeenOnly?: boolean };
   /** box id → the glossary section the Variables drawer opens at (boxes without one inherit their nearest main-path ancestor's) */
   glossaryTopics?: Record<string, string>;
   board?: { pairs: string[] };

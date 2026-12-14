@@ -121,6 +121,10 @@
           },
           "file": {
             "type": "string"
+          },
+          "intro": {
+            "type": "string",
+            "description": "Optional intro paragraph for the Review list page, replacing the default mini-exam text."
           }
         }
       }
@@ -195,6 +199,7 @@
       "additionalProperties": false,
       "description": "The one concrete example threaded through the whole subject. Every non-root map node must say what it adds to it.",
       "properties": {
+        "comesBackSeenOnly": { "type": "boolean", "description": "Opt-in: an Example node comes-back list shows only boxes already opened." },
         "title": {
           "type": "string",
           "minLength": 3

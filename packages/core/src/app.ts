@@ -296,7 +296,7 @@ export function mountApp(content: AppContent, hooks: AppHooks = {}): void {
     main.append(crumbs('Review'));
     const wrap = h('div', { class: 'prose', dataset: { testid: 'review-list' } },
       h('h2', null, 'Review'),
-      h('p', null, 'Exam preparation, kept apart from the map so the map stays a clean chain of ideas. Each mini exam has a topic checklist that links back to the map, a formula sheet, worked problems and a self-test.'));
+      h('p', null, content.subject.sections.find((s) => s.kind === 'review')?.intro ?? 'Exam preparation, kept apart from the map so the map stays a clean chain of ideas. Each mini exam has a topic checklist that links back to the map, a formula sheet, worked problems and a self-test.'));
     for (const r of pages) {
       const n = r.quizTag ? content.quiz.filter((q) => q.tags.includes(r.quizTag!)).length : 0;
       wrap.append(h('a', { class: 'callout', href: `#/review/${r.id}`, style: 'text-decoration:none;color:inherit;display:block', dataset: { testid: 'review-card' } },

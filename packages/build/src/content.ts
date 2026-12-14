@@ -456,7 +456,7 @@ export function loadApp(appDir: string): { content: AppContent; warnings: string
   if (problems.length) throw new ContentError(problems, appName);
 
   const content: AppContent = {
-    subject: { ...subject, sections: sectionsR as any, runningExample: re ? { title: re.title, summary: inline(re.summary, 'runningExample'), details: re.details ? block(re.details, 'runningExample.details') : undefined, scene: re.scene, moreScenes: (re as { moreScenes?: unknown[] }).moreScenes as never, refs: refsR.length ? refsR as never : undefined } : undefined },
+    subject: { ...subject, sections: sectionsR as any, runningExample: re ? { title: re.title, summary: inline(re.summary, 'runningExample'), details: re.details ? block(re.details, 'runningExample.details') : undefined, scene: re.scene, moreScenes: (re as { moreScenes?: unknown[] }).moreScenes as never, refs: refsR.length ? refsR as never : undefined, ...((re as { comesBackSeenOnly?: boolean }).comesBackSeenOnly ? { comesBackSeenOnly: true } : {}) } : undefined },
     maps, dives, review, quiz, glossary: glossaryR as Term[], figures: figuresR as FigureDef[], extra, ...(tabs.length ? { tabs } : {}),
   };
   return { content, warnings };

@@ -102,7 +102,7 @@ function sizesFor(G: Graph, nodeW: number) {
   for (const n of G.nodes) {
     const kind = n.kind ?? 'box', inner = nodeW - (kind === 'decision' ? 44 : 26);
     const lines = wrapText(n.label, Math.max(8, Math.floor(inner / QM_TITLE_CHAR)), n.kind === 'terminal' ? 12 : 4); // the root (start) box is never truncated; others get 4 lines so a long label is not cut on a phone (CS pass 5, issue 8)
-    const detailLines = n.detail ? wrapText(n.detail, Math.max(8, Math.floor(inner / QM_DETAIL_CHAR)), 2) : [];
+    const detailLines = n.detail ? wrapText(n.detail, Math.max(8, Math.floor(inner / QM_DETAIL_CHAR)), 6) : [];
     out[n.id] = { lines, detailLines, h: Math.max(kind === 'decision' ? 60 : 50, 20 + lines.length * 15 + detailLines.length * 14) + (n.extra ?? 0) };
   }
   G.sized.set(nodeW, out); return out;

@@ -681,7 +681,10 @@ const sideTag = (e: MapEdge, m: MapDef) => (m.edges.some((x) => x.from === e.to 
       // where it comes back: the boxes on this map that use it after its own first stretch, in reading order, each opening that
       // box, with the box's one-line why (exampleComesBack)
       if (usesOn(m)) {
-        const back = r.comesBack?.[m.id] ?? exampleComesBack(m, exRefs, r.id);
+        const all = r.comesBack?.[m.id] ?? exampleComesBack(m, exRefs, r.id);
+        const seenOnly = !!content.subject.runningExample?.comesBackSeenOnly;
+        const back = seenOnly ? all.filter((id) => progress.hasSeen(id)) : all;
+        if (seenOnly && all.length && !back.length) panel.append(h('h4', { class: 'ref-h' }, 'Where this example comes back'), h('p', { class: 'st-hint ref-back-none', dataset: { testid: 'ref-comesback-none' } }, 'Boxes you have already opened that use this example will be listed here.'));
         if (back.length) {
           const ul = h('ul', { class: 'ref-back', dataset: { testid: 'ref-comesback' } });
           for (const id of back) { const n = m.nodes.find((x) => x.id === id)!; ul.append(h('li', null, h('a', { href: '#', dataset: { node: id, testid: 'ref-comesback-link' }, onclick: (ev: Event) => { ev.preventDefault(); refFrom = null; openNode(id); } }, n.label), ...((r.comesBackWhy?.[id] ?? n.exampleWhy) ? [h('span', { class: 'ref-why', dataset: { testid: 'ref-comesback-why' }, html: `: ${r.comesBackWhy?.[id] ?? n.exampleWhy}` })] : []))); }

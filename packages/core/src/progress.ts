@@ -36,6 +36,8 @@ export class Progress {
     if (qs.length && marks.every((m) => m === 'c')) return 'correct';
     return this.seenAnywhere(n.id) ? 'seen' : 'unseen';
   }
+  /** has the reader opened this box (on any map)? Public for the seen-only comes-back list. */
+  hasSeen(nodeId: string): boolean { return this.seenAnywhere(nodeId); }
   /** a box shared by several maps (same id) is one box: seen on any map means seen */
   private seenAnywhere(nodeId: string): boolean {
     return Object.keys(this.d.seen).some((k) => k.slice(k.indexOf('/') + 1) === nodeId);
