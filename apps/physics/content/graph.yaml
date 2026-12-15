@@ -214,14 +214,14 @@ maps:
       - id: pop-osc
         params:
           panel: a
-        alt: The mass on a spring at five instants (far right, centre, far left, centre, far right), each with a force arrow that always points to the centre and is longest at the ends.
+        alt: The mass on a spring at five instants (far right with the spring stretched, centre, far left with the spring squeezed shorter, centre, far right), each with a force arrow that always points to the centre and is longest at the ends.
         caption: (a)
       - id: pop-osc
         params:
           panel: b
         alt: 'Position against time (a sine), with energy bars under it: potential and kinetic trading while the total stays 0.10 J.'
         caption: (b)
-      figCaption: '<b>(a)</b> Five instants, a quarter period apart, top to bottom: t = 0 (pulled-out end, +0.10 m, right of rest in the drawing), T/4 (centre), T/2 (compressed end, −0.10 m, left of rest), 3T/4 (centre), T (pulled-out end). The force arrow always points back toward the centre and is longest at the ends. <b>(b)</b> Position follows a smooth sine curve, starting at the pulled-out end, +0.10 m. The five bar groups below are at t = 0, T/4, T/2, 3T/4 and T (T = 0.99 s), in that order from the left; they are drawn in a row, not under those times on the axis. The bars trade between stored (U) and moving (K) while the total stays at 0.10 J. Together they show that a restoring force plus inertia gives repetition, and the energy stays inside the system.'
+      figCaption: '<b>(a)</b> Five instants, a quarter period apart, top to bottom: t = 0 (pulled-out end, +0.10 m, right of rest in the drawing, spring stretched), T/4 (centre), T/2 (pushed-in end, −0.10 m, left of rest, spring squeezed shorter), 3T/4 (centre), T (pulled-out end). The force arrow always points back toward the centre and is longest at the ends. <b>(b)</b> Position follows a smooth sine curve, starting at the pulled-out end, +0.10 m. The five bar groups below are at t = 0, T/4, T/2, 3T/4 and T (T = 0.99 s), in that order from the left; they are drawn in a row, not under those times on the axis. The bars trade between stored (U) and moving (K) while the total stays at 0.10 J. Together they show that a restoring force plus inertia gives repetition, and the energy stays inside the system.'
       example: 'Pull the 0.50 kg mass 0.10 m out on the 20 N/m spring and let go: ω = 6.32 rad/s, so T = 0.99 s, about one swing per second. Top speed 0.63 m/s at the centre. Total energy 0.10 J. A 1.0 m pendulum, the cousin, has T = 2.0 s.'
       ask: q-osc
     addsToExample: 'Gives the map its first motion that repeats: a mass on a spring swings about 1.0 times a second with a period fixed by its mass and the spring''s stiffness.'
