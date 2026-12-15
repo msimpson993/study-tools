@@ -186,6 +186,8 @@ export interface Subject {
   board?: { pairs: string[] };
   /** `chain`: the unfiltered, unshuffled quiz runs in map order (questions tagged to box 1 first, each box's own quick check leading), so it opens on an easy foundational question */
   quizOrder?: 'authored' | 'chain';
+  /** opt-in: the quiz progress line leaves out the question kind (trap/recognize/recall), e.g. 'Question 1 of 14' */
+  quizHideKind?: boolean;
 }
 
 export interface TabSection { id: string; title: string }

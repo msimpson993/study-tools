@@ -120,7 +120,7 @@ export function mountQuiz(host: HTMLElement, content: AppContent, progress: Prog
       return;
     }
     const q = list[idx];
-    root.append(h('div', { class: 'prog' }, h('i', { style: `width:${(idx / list.length) * 100}%` })), h('div', { class: 'cm-sum' }, `Question ${idx + 1} of ${list.length} · ${q.kind}${subsetLabel(q) ? ` · ${subsetLabel(q)}` : ''}`));
+    root.append(h('div', { class: 'prog' }, h('i', { style: `width:${(idx / list.length) * 100}%` })), h('div', { class: 'cm-sum' }, `Question ${idx + 1} of ${list.length}${content.subject.quizHideKind ? '' : ` · ${q.kind}`}${subsetLabel(q) ? ` · ${subsetLabel(q)}` : ''}`));
     const card = h('div', { class: 'qcard', dataset: { testid: 'qcard', qid: q.id } });
     card.append(h('div', { class: 'qcard-head' }, copyRefButton(() => quizReference(content, q))), h('div', { class: 'qtext', html: q.q }));
     if (q.figure) { const mf = mountQuizFigure(q.figure, opts.figures); figCleanups.push(mf.destroy); card.append(mf.el); }
