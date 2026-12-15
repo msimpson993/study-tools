@@ -2,6 +2,7 @@
 id: physics
 title: Classical Physics
 quizOrder: chain
+quizHideKind: true
 centralQuestion: How do you predict what a physical system will do next?
 blurb: 'A map-first overview of undergraduate classical physics: describing motion, forces, energy, momentum, rotation and gravity, then oscillations, waves and heat, then electricity, magnetism and light, and where the classical picture stops. Drawn on four running examples (a thrown ball, a mass on a spring, a gas in a piston and a charged capacitor that becomes an LC circuit), each joining where the map needs it. Deep dives come later, topic by topic.'
 archetype: guide
